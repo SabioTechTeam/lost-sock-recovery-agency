@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lost-sock-recovery-agency
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: INNGEST_EVENT_KEY
+        sync: false
+      - key: INNGEST_SIGNING_KEY
+        sync: false
+      # INNGEST_DEV intentionally unset in production (Cloud mode).

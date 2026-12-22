@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Sock Recovery Agency</title>
+<style>
+  :root{--bg:#0a0a0b;--panel:#141416;--panel2:#1c1c1f;--gold:#d4af37;--gold2:#f2d57e;
+        --ink:#f5f1e6;--muted:#a49e8d;--green:#35d07f;--red:#ff6b5e;--line:#2b2b2e}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1100px 600px at 70% -10%,#26220f,var(--bg));
+    color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:28px 32px 8px;max-width:1280px;margin:auto}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}
+  h1{margin:4px 0;font-size:clamp(30px,5vw,52px);line-height:1.05}
+  h1 .gold{color:var(--gold)} .sub{color:var(--muted);max-width:760px}
+  main{max-width:1280px;margin:auto;padding:16px 32px 48px;display:grid;grid-template-columns:360px 1fr;gap:18px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  h2{margin:0 0 12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#0e0e10;color:var(--ink);font-size:15px}
+  button{cursor:pointer;border:1px solid var(--line);background:#232326;color:var(--ink);
+    padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;transition:.15s}
+  button:hover{border-color:var(--gold);transform:translateY(-1px)}
+  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#191407;border:none}
+  button.danger:hover{border-color:var(--red);color:var(--red)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badges{display:flex;flex-wrap:wrap;gap:7px}
+  .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .badge.lit{color:#0c1a12;background:var(--green);border-color:var(--green);font-weight:800;
+    box-shadow:0 0 18px rgba(53,208,127,.45)}
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .room{border:1px dashed var(--line);border-radius:14px;padding:14px;min-height:96px;background:#101012}
+  .room .name{font-weight:700}.room .state{color:var(--muted);font-size:13px;text-transform:capitalize}
+  .room.searching{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  .room.clear{opacity:.55}.room.found{border-style:solid;border-color:var(--green);
+    background:rgba(53,208,127,.12);box-shadow:0 0 24px rgba(53,208,127,.35)}
+  .timeline{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+  .event{border-left:3px solid var(--gold);padding:8px 12px;background:#101012;border-radius:0 10px 10px 0}
+  .event .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .event .title{font-weight:700}.event .detail{color:var(--muted);font-size:14px}
+  .status{font-size:14px;color:var(--muted)} .status b{color:var(--ink)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700}
+  .found-card{border:1px solid var(--green);background:rgba(53,208,127,.1);border-radius:14px;padding:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+  .warn{color:var(--red);font-weight:700} .ok{color:var(--green);font-weight:700}
+  footer{max-width:1280px;margin:auto;padding:0 32px 36px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Inngest · 12 Days of [weird] Workflows</div>
+  <h1>Lost Sock <span class="gold">Recovery Agency</span></h1>
+  <p class="sub">One missing sock. Twelve production workflow primitives. A full operations
+  department — intake, a flaky matcher, parent approval, a dryer sleep, room-search lanes,
+  and an eval scoreboard — deployed before school.</p>
+  <p class="status" id="health">Checking Inngest…</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Open a case</h2>
+    <label>Fictional kid</label>
+    <select id="kid">
+      <option value="maya|Maya (fictional)">Maya (fictional)</option>
+      <option value="leo|Leo (fictional)">Leo (fictional)</option>
+      <option value="sofia|Sofia (fictional)">Sofia (fictional)</option>
+      <option value="noah|Noah (fictional)">Noah (fictional)</option>
+    </select>
+    <label>Sock description</label>
+    <input id="description" value="Blue striped school sock, left foot">
+    <label>Urgency (priority)</label>
+    <select id="urgency">
+      <option value="leaving">Leaving in 5 minutes (priority 300)</option>
+      <option value="school" selected>School sock (priority 120)</option>
+      <option value="gym">Gym sock (priority 0)</option>
+    </select>
+    <label>Case note</label>
+    <input id="note" value="Last seen near the laundry basket">
+    <div class="row">
+      <button class="primary" id="open">Open case</button>
+      <button id="impossible" class="danger">File impossible case</button>
+    </div>
+    <h2 style="margin-top:24px">Chaos controls</h2>
+    <div class="row">
+      <button id="approve">Approve search</button>
+      <button id="mash">Mash note edits ×8</button>
+      <button id="dryer">Dryer done</button>
+      <button id="dog">Dog has it (found)</button>
+      <button id="burst">Burst 24 sightings</button>
+      <button id="cancel" class="danger">Cancel case</button>
+      <button id="reset">Reset board</button>
+    </div>
+    <p class="status" id="msg"></p>
+    <h2 style="margin-top:24px">Eval scoreboard</h2>
+    <div id="scoreboard" class="status">No scores yet. Strategy variants: laundry-first vs room-first.</div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:18px">
+    <div class="card">
+      <h2>Primitives firing live</h2>
+      <div class="badges" id="badges"></div>
+      <p class="status" id="caseStatus" style="margin-top:12px">No case yet — open one to light these up.</p>
+      <div id="foundCard"></div>
+    </div>
+    <div class="card">
+      <h2>House map</h2>
+      <div class="rooms" id="rooms"></div>
+    </div>
+    <div class="card">
+      <h2>Operations timeline</h2>
+      <div class="timeline" id="timeline"><p class="status">Waiting for a case…</p></div>
+    </div>
+  </section>
+</main>
+<footer>Fictional demo family only. Demo timings are accelerated (dryer ≈ 8s, debounce quiet period 3s,
+approval timeout 120s). Every badge above lights from a real Inngest function run — if Inngest is
+unreachable, this page says so instead of faking it.</footer>
+<script>
+let caseId = null;
+const $ = id => document.getElementById(id);
+async function api(path, opts={}) {
+  const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  const body = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(body.error || body.detail || ('HTTP '+r.status));
+  return body;
+}
+function say(text, cls='') { $('msg').innerHTML = `<span class="${cls}">${text}</span>`; }
+async function act(fn, ok) { try { await fn(); if(ok) say(ok,'ok'); } catch(e){ say(e.message,'warn'); } refresh(); }
+
+$('open').onclick = () => act(async () => {
+  const [kidId,kidName] = $('kid').value.split('|');
+  const r = await api('/api/cases', {method:'POST', body: JSON.stringify({
+    kidId, kidName, description:$('description').value, urgency:$('urgency').value,
+    note:$('note').value, deadlineMinutes:20, dryerSeconds:8})});
+  caseId = r.case.caseId;
+}, 'Case opened. Mash note edits, then Approve.');
+$('impossible').onclick = () => act(async () => {
+  const r = await api('/api/cases', {method:'POST', body: JSON.stringify({
+    kidId:'maya', kidName:'Maya (fictional)', description:'', urgency:'school',
+    alreadyOnFoot:true, deadlineMinutes:0})});
+  caseId = r.case.caseId;
+}, 'Impossible case filed — watch fail-fast reject it with no retries.');
+$('approve').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/approve`,{method:'POST'}),'Approved.');
+$('dryer').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/dryer-done`,{method:'POST'}),'Dryer-done event sent.');
+$('dog').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/found`,{method:'POST',
+  body:JSON.stringify({location:'Dog bed (chaos button)'})}),'Sock found — in-flight work cancels.');
+$('cancel').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/cancel`,{method:'POST'}),'Case cancelled.');
+$('burst').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/sightings-burst?count=24`,{method:'POST'}),
+  '24 sightings sent — watch batching collapse the writes.');
+$('reset').onclick = () => act(async()=>{ await api('/api/reset',{method:'POST'}); caseId=null; },'Board reset.');
+$('mash').onclick = () => caseId && act(async () => {
+  const notes = ['Last seen','Last seen near','Last seen near the','Last seen near the laundry',
+    'Last seen near the laundry basket','Wait — maybe the dog','Definitely check the dog',
+    'FINAL: dog bed, then laundry'];
+  for (const note of notes) {
+    await api(`/api/cases/${caseId}/note`, {method:'POST', body:JSON.stringify({note})});
+    await new Promise(r=>setTimeout(r,250));
+  }
+}, '8 edits sent. Debounce regenerates once, ~3s after you stop.');
+
+async function refresh() {
+  try {
+    const h = await api('/api/health');
+    $('health').innerHTML = h.mode === 'cloud'
+      ? 'Mode: <b>Inngest Cloud</b>'
+      : (h.inngestReachable
+          ? 'Mode: <b>local Dev Server</b> · <span class="ok">reachable</span>'
+          : 'Mode: local Dev Server · <span class="warn">NOT reachable — start it (see README); workflows will not run</span>');
+    const s = await api('/api/state' + (caseId ? `?caseId=${caseId}` : ''));
+    if (s.case && !caseId) caseId = s.case.caseId;
+    $('badges').innerHTML = s.primitives.map(([id,label]) =>
+      `<span class="badge ${s.badges.includes(id)?'lit':''}">${label}</span>`).join('');
+    if (s.case) {
+      const c = s.case;
+      $('caseStatus').innerHTML = `Case <b>${c.caseId}</b> · status <span class="pill">${c.status}</span>` +
+        (c.variant ? ` · strategy <b>${c.variant}</b>` : '') +
+        ` · ${c.description || '(no description)'} · ${c.kidName}`;
+      $('foundCard').innerHTML = c.status === 'found'
+        ? `<div class="found-card" style="margin-top:12px"><b>Recovered.</b> Found at ${c.foundLocation}. ` +
+          `One sock, twelve primitives, zero duplicate room searches.</div>` : '';
+      $('rooms').innerHTML = Object.entries(c.rooms||{}).map(([room,state]) =>
+        `<div class="room ${state}"><div class="name">${s.roomLabels[room]||room}</div>` +
+        `<div class="state">${state}</div></div>`).join('');
+    }
+    $('timeline').innerHTML = s.timeline.length ? s.timeline.slice().reverse().map(t =>
+      `<div class="event"><div class="tag">${t.primitive}</div><div class="title">${t.title}</div>` +
+      `<div class="detail">${t.detail}</div></div>`).join('')
+      : '<p class="status">Waiting for a case…</p>';
+    if (s.scoreboard.length) {
+      $('scoreboard').innerHTML = '<table><tr><th>Variant</th><th>Score</th><th>n</th><th>Avg</th></tr>' +
+        s.scoreboard.map(r=>`<tr><td>${r.variant}</td><td>${r.name}</td><td>${r.n}</td><td>${Number(r.avg_value).toFixed(2)}</td></tr>`).join('') +
+        '</table>' + (s.batches.length ? `<p>Sighting batches written: ${s.batches.map(b=>b.size).join(' + ')} (one write each)</p>` : '');
+    }
+  } catch(e) { /* keep polling */ }
+}
+refresh(); setInterval(refresh, 1500);
+</script>
+</body>
+</html>

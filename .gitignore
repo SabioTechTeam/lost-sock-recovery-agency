@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+lost-sock.db
+lost-sock.db-*
+.env
+.pytest_cache/
