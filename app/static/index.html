@@ -132,7 +132,7 @@ $('open').onclick = () => act(async () => {
   const [kidId,kidName] = $('kid').value.split('|');
   const r = await api('/api/cases', {method:'POST', body: JSON.stringify({
     kidId, kidName, description:$('description').value, urgency:$('urgency').value,
-    note:$('note').value, deadlineMinutes:20, dryerSeconds:8})});
+    note:$('note').value, deadlineMinutes:20, dryerSeconds:8, approvalTimeoutSeconds:600})});
   caseId = r.case.caseId;
 }, 'Case opened. Mash note edits, then Approve.');
 $('impossible').onclick = () => act(async () => {

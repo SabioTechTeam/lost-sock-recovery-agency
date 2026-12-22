@@ -45,7 +45,7 @@ class CaseIn(BaseModel):
     deadlineMinutes: float = 20
     alreadyOnFoot: bool = False
     dryerSeconds: int = 8
-    approvalTimeoutSeconds: int = 120
+    approvalTimeoutSeconds: int = 600
 
 
 class NoteIn(BaseModel):
