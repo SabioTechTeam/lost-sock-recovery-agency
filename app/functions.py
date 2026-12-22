@@ -539,7 +539,7 @@ async def note_regenerator(ctx: inngest.Context) -> dict[str, Any]:
     fn_id="sightings-writer",
     name="Sightings analytics writer (batched)",
     trigger=inngest.TriggerEvent(event="sock/sighting.reported"),
-    batch_events=inngest.Batch(max_size=10, timeout=datetime.timedelta(seconds=5)),
+    batch_events=inngest.Batch(max_size=5, timeout=datetime.timedelta(seconds=5)),
 )
 async def sightings_writer(ctx: inngest.Context) -> dict[str, Any]:
     events = ctx.events or [ctx.event]
@@ -551,7 +551,7 @@ async def sightings_writer(ctx: inngest.Context) -> dict[str, Any]:
             case_id,
             "batching",
             f"Wrote {len(events)} sightings in ONE analytics write",
-            "batch_events maxSize=10, timeout=5s. A burst collapses into a few writes.",
+            "batch_events maxSize=5, timeout=5s. A burst collapses into a few writes.",
             dedupe=f"{case_id}:batch:{len(store.get_batches(case_id))}:{len(events)}:{ctx.run_id}",
         )
         return {"written": len(events)}

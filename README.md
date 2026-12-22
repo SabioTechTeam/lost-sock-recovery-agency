@@ -17,7 +17,7 @@ photos, or routines anywhere.
 4. It sleeps until the dryer finishes (demo ≈8s, or hit **Dryer done**).
 5. Room searches fan out across the house map, one lane per kid, throttled,
    urgent socks first. The dog-bed search fails once and retries alone.
-6. **Burst 24 sightings** — batching turns them into writes of 10 + 10 + 4.
+6. **Burst 24 sightings** — batching turns them into writes of 5 + 5 + 5 + 5 + 4.
 7. The sock is found, the outcome is scored against the search-strategy
    experiment (laundry-first vs room-first), and the scoreboard moves.
 8. **File impossible case** to watch fail-fast reject it with zero retries.
@@ -78,7 +78,7 @@ Inngest Dev Server (see `scripts/smoke.py`).
 | 8 | Debounce | `note_regenerator`: `debounce={key:"event.data.caseId", period:3s, timeout:15s}` | Eight rapid note edits regenerate the plan once, with the latest note. |
 | 9 | Fan-out | `ctx.step.send_event("fan-out-room-searches", …)` | One event/run per room (laundry, bedroom, under-bed, dog-bed, car, backpack). The dog-bed retry never re-searches other rooms; nobody finds the sock twice. |
 | 10 | Priority | `room_search`: `priority={run:"urgency == 'leaving' ? 300 : 'school' ? 120 : 0"}` | Leaving-in-5-minutes and school socks jump queued gym socks. |
-| 11 | Batching | `sightings_writer`: `batch_events={max_size:10, timeout:5s}` | A 24-sighting burst becomes three analytics writes (10+10+4), verified in smoke. |
+| 11 | Batching | `sightings_writer`: `batch_events={max_size:5, timeout:5s}` | A 24-sighting burst becomes five analytics writes (5+5+5+5+4); Inngest Cloud caps batch size at 5 on this plan. |
 | 12 | Agent evals | `ctx.group.experiment("search-strategy", laundryfirst vs roomfirst)` + immediate `plan-quality` score + `create_defer` outcome scorer | Native experimental Python SDK APIs: replay-stable bucket assignment, `client.score_experiment(...)` for the immediate score, and a deferred scorer that waits for the real found/not-found outcome and credits the variant. Native score writes returned `ok` against the local Dev Server in verification. |
 
 **One honest adaptation:** a *cancelled* intake run cannot schedule deferred
