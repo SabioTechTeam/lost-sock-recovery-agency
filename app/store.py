@@ -174,6 +174,12 @@ def get_timeline(case_id: str) -> list[dict[str, Any]]:
     return [dict(r) for r in rows]
 
 
+def all_lit_primitives() -> list[str]:
+    with _lock, _conn() as conn:
+        rows = conn.execute("SELECT DISTINCT primitive FROM timeline ORDER BY primitive").fetchall()
+    return [str(r["primitive"]) for r in rows]
+
+
 def record_batch(case_id: str, size: int) -> None:
     with _lock, _conn() as conn:
         conn.execute(

@@ -3,198 +3,2783 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lost Sock Recovery Agency</title>
+<title>Sock Rescue: 5 Minutes to School · Lost Sock Recovery Agency</title>
 <style>
-  :root{--bg:#0a0a0b;--panel:#141416;--panel2:#1c1c1f;--gold:#d4af37;--gold2:#f2d57e;
-        --ink:#f5f1e6;--muted:#a49e8d;--green:#35d07f;--red:#ff6b5e;--line:#2b2b2e}
-  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1100px 600px at 70% -10%,#26220f,var(--bg));
-    color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  header{padding:28px 32px 8px;max-width:1280px;margin:auto}
-  .kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}
-  h1{margin:4px 0;font-size:clamp(30px,5vw,52px);line-height:1.05}
-  h1 .gold{color:var(--gold)} .sub{color:var(--muted);max-width:760px}
-  main{max-width:1280px;margin:auto;padding:16px 32px 48px;display:grid;grid-template-columns:360px 1fr;gap:18px}
-  @media(max-width:900px){main{grid-template-columns:1fr}}
-  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
-    border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  h2{margin:0 0 12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
-  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-  input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-    background:#0e0e10;color:var(--ink);font-size:15px}
-  button{cursor:pointer;border:1px solid var(--line);background:#232326;color:var(--ink);
-    padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;transition:.15s}
-  button:hover{border-color:var(--gold);transform:translateY(-1px)}
-  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#191407;border:none}
-  button.danger:hover{border-color:var(--red);color:var(--red)}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .badges{display:flex;flex-wrap:wrap;gap:7px}
-  .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .badge.lit{color:#0c1a12;background:var(--green);border-color:var(--green);font-weight:800;
-    box-shadow:0 0 18px rgba(53,208,127,.45)}
-  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .room{border:1px dashed var(--line);border-radius:14px;padding:14px;min-height:96px;background:#101012}
-  .room .name{font-weight:700}.room .state{color:var(--muted);font-size:13px;text-transform:capitalize}
-  .room.searching{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-  .room.clear{opacity:.55}.room.found{border-style:solid;border-color:var(--green);
-    background:rgba(53,208,127,.12);box-shadow:0 0 24px rgba(53,208,127,.35)}
-  .timeline{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:8px}
-  .event{border-left:3px solid var(--gold);padding:8px 12px;background:#101012;border-radius:0 10px 10px 0}
-  .event .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-  .event .title{font-weight:700}.event .detail{color:var(--muted);font-size:14px}
-  .status{font-size:14px;color:var(--muted)} .status b{color:var(--ink)}
-  .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700}
-  .found-card{border:1px solid var(--green);background:rgba(53,208,127,.1);border-radius:14px;padding:16px}
-  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
-  .warn{color:var(--red);font-weight:700} .ok{color:var(--green);font-weight:700}
-  footer{max-width:1280px;margin:auto;padding:0 32px 36px;color:var(--muted);font-size:13px}
+  :root {
+    --bg: #0a0a0d;
+    --panel: #131317;
+    --panel2: #1b1b21;
+    --panel3: #23232b;
+    --gold: #d4af37;
+    --gold2: #f2d57e;
+    --gold-dim: rgba(212, 175, 55, 0.28);
+    --ink: #f7f3e8;
+    --muted: #aba493;
+    --green: #35d07f;
+    --green-bg: rgba(53, 208, 127, 0.13);
+    --red: #ff6b5e;
+    --red-bg: rgba(255, 107, 94, 0.14);
+    --line: #2c2c34;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(1200px 700px at 45% -10%, #26200f 0%, var(--bg) 68%);
+    color: var(--ink);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Screen Shake for Fail-Fast Trap */
+  @keyframes screenShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-8px, 5px) rotate(-0.6deg); }
+    30% { transform: translate(8px, -6px) rotate(0.6deg); }
+    45% { transform: translate(-6px, -4px) rotate(-0.4deg); }
+    60% { transform: translate(6px, 5px) rotate(0.4deg); }
+    75% { transform: translate(-4px, 2px) rotate(-0.2deg); }
+  }
+  body.shaking .app-shell { animation: screenShake 0.55s cubic-bezier(.36,.07,.19,.97) both; }
+
+  .app-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 18px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Top Game HUD Bar */
+  .hud-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--gold-dim);
+    border-radius: 16px;
+    padding: 10px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  }
+  @media (max-width: 960px) {
+    .hud-bar { grid-template-columns: 1fr; gap: 10px; }
+  }
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(145deg, var(--gold2), #9c7a1c);
+    color: #151106; font-size: 23px;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    font-weight: 900;
+  }
+  .brand-kicker {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold2); font-weight: 700;
+  }
+  .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.15; }
+  .brand-title span { color: var(--gold2); }
+
+  /* Bus Countdown Meter */
+  .bus-meter-wrap {
+    display: flex; flex-direction: column; gap: 5px;
+    max-width: 520px; width: 100%; justify-self: center;
+  }
+  .bus-meter-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 12px; font-weight: 700;
+  }
+  .bus-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px; font-weight: 900; color: var(--gold2);
+    letter-spacing: 0.03em;
+  }
+  .bus-clock.urgent { color: var(--red); animation: pulseFast 0.7s infinite alternate; }
+  @keyframes pulseFast { from { opacity: 1; transform: scale(1); } to { opacity: 0.68; transform: scale(1.04); } }
+  .bus-track {
+    position: relative; height: 12px; border-radius: 999px;
+    background: #0b0b0e; border: 1px solid var(--line); overflow: hidden;
+  }
+  .bus-fill {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold2), var(--gold));
+    border-radius: 999px;
+    transition: width 0.25s linear, background 0.3s;
+  }
+  .bus-fill.danger { background: linear-gradient(90deg, #b8291e, var(--red)); }
+
+  /* Right HUD Stats & Controls */
+  .hud-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .stat-pill {
+    background: #0e0e12; border: 1px solid var(--line);
+    border-radius: 12px; padding: 6px 12px;
+    display: flex; flex-direction: column; align-items: flex-end; min-width: 88px;
+  }
+  .stat-pill .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
+  .stat-pill .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900; color: var(--gold2); }
+  .stat-pill.score-pill .val { color: var(--green); }
+
+  .icon-btn {
+    cursor: pointer; background: var(--panel3); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 7px 11px; font-size: 12px; font-weight: 700;
+    transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold2); transform: translateY(-1px); }
+  .icon-btn.danger-subtle:hover { border-color: var(--red); color: var(--red); }
+
+  /* Health Banner when Inngest Unreachable */
+  .unreachable-banner {
+    display: none;
+    background: var(--red-bg);
+    border: 1px solid var(--red);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .unreachable-banner.visible { display: flex; }
+  .unreachable-banner b { color: var(--red); }
+
+  /* Main 2-Column Game Layout */
+  .game-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.95fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .game-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Left Column: 3D Dollhouse Viewport + Room Quick-Bar + Batching Funnel */
+  .stage-card {
+    position: relative;
+    background: linear-gradient(180deg, #17171d, #0f0f13);
+    border: 1px solid var(--gold-dim);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  }
+  .viewport-wrap {
+    position: relative;
+    width: 100%;
+    height: 530px;
+    background: #0c0c10;
+    overflow: hidden;
+    user-select: none;
+  }
+  @media (max-width: 680px) {
+    .viewport-wrap { height: 420px; }
+  }
+  #glCanvas, #hudCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #glCanvas { cursor: pointer; }
+  #hudCanvas { pointer-events: none; }
+
+  /* Viewport Overlay Controls & Status */
+  .vp-top-left {
+    position: absolute; top: 12px; left: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+    pointer-events: none; z-index: 5;
+  }
+  .phase-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(13, 13, 17, 0.86);
+    border: 1px solid var(--gold-dim);
+    backdrop-filter: blur(6px);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .led.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .led.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+  .vp-controls {
+    position: absolute; top: 12px; right: 12px;
+    display: flex; gap: 6px; z-index: 6;
+  }
+  .cam-btn {
+    cursor: pointer;
+    background: rgba(16, 16, 21, 0.86);
+    color: var(--ink);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 9px;
+    padding: 5px 9px; font-size: 12px; font-weight: 700;
+    backdrop-filter: blur(4px);
+    transition: 0.14s;
+  }
+  .cam-btn:hover { border-color: var(--gold2); color: var(--gold2); }
+
+  .controls-hint {
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    pointer-events: none; z-index: 5;
+  }
+  .hint-pill {
+    background: rgba(12, 12, 16, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 999px; padding: 4px 11px;
+    font-size: 11.5px; color: #ddd6c5;
+  }
+  .hint-pill kbd {
+    background: #25252e; border: 1px solid #444452; border-radius: 4px;
+    padding: 1px 5px; font-size: 10.5px; font-weight: 700; color: var(--gold2);
+  }
+
+  /* Unlock Toast inside Viewport (compact bottom dock — never blocks 3D house!) */
+  .toast-stack {
+    position: absolute; bottom: 42px; right: 12px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    z-index: 8; pointer-events: none; width: min(88%, 370px);
+  }
+  .unlock-toast {
+    background: rgba(12, 30, 21, 0.93);
+    border: 1px solid var(--green);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 6px 11px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    font-size: 11.5px;
+    animation: toastIn 0.24s ease-out;
+    text-align: left;
+  }
+  .unlock-toast.trap-toast {
+    background: rgba(46, 14, 16, 0.96);
+    border-color: var(--red);
+  }
+  .unlock-toast b { color: var(--gold2); }
+  .unlock-toast.trap-toast b { color: var(--red); }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Clickable 6-Room Tactical Strip beneath 3D stage */
+  .room-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    padding: 10px 12px;
+    background: #101014;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .room-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  .room-tile {
+    cursor: pointer;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 7px 8px;
+    text-align: left;
+    transition: 0.16s;
+    position: relative;
+  }
+  .room-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .room-tile .r-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+  .room-tile .r-name { font-weight: 800; font-size: 12px; color: var(--ink); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .room-tile .r-state { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 2px; }
+  .room-tile.hunch { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(212,175,55,0.45); }
+  .room-tile.searching {
+    border-color: var(--gold2);
+    background: rgba(212, 175, 55, 0.14);
+    animation: tilePulse 0.9s infinite alternate;
+  }
+  .room-tile.searching .r-state { color: var(--gold2); }
+  .room-tile.clear { opacity: 0.58; }
+  .room-tile.found {
+    border-color: var(--green);
+    background: var(--green-bg);
+    box-shadow: 0 0 18px rgba(53, 208, 127, 0.32);
+  }
+  .room-tile.found .r-state { color: var(--green); }
+  @keyframes tilePulse { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+  /* Visual Batching & Debounce Visualizer Bar */
+  .mechanic-viz {
+    display: none;
+    padding: 9px 14px;
+    background: #14141a;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mechanic-viz.active { display: flex; }
+  .pips-wrap { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+  .sighting-pip {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold2);
+    transition: transform 0.35s, opacity 0.35s;
+  }
+  .sighting-pip.collapsed { opacity: 0.2; transform: scale(0.4); }
+  .batch-pill {
+    background: var(--green-bg);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    animation: toastIn 0.25s ease-out;
+  }
+
+  /* Right Column Cards */
+  .right-col { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+  }
+  .card-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-hdr h2 {
+    margin: 0; font-size: 13px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold2); font-weight: 800;
+  }
+
+  /* Dad's Move Deck */
+  .moves-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 520px) { .moves-grid { grid-template-columns: 1fr; } }
+  .move-btn {
+    position: relative;
+    cursor: pointer;
+    text-align: left;
+    background: #17171e;
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 9px 11px;
+    color: var(--ink);
+    transition: 0.15s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .move-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    background: #1e1e27;
+  }
+  .move-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .move-btn.highlight-ready {
+    border-color: var(--gold2);
+    background: linear-gradient(180deg, rgba(212,175,55,0.24), rgba(212,175,55,0.08));
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+    animation: pulseBorder 0.9s infinite alternate;
+  }
+  @keyframes pulseBorder {
+    from { box-shadow: 0 0 8px rgba(212, 175, 55, 0.25); }
+    to { box-shadow: 0 0 22px rgba(242, 213, 126, 0.55); }
+  }
+  .move-btn.trap-style:hover:not(:disabled) { border-color: var(--red); }
+  .move-btn.giveup-style { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; padding: 7px 12px; }
+  @media (max-width: 520px) { .move-btn.giveup-style { grid-column: span 1; } }
+  .move-btn.giveup-style:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+
+  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
+  .m-title { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+  .m-cost {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16); color: var(--gold2); white-space: nowrap;
+  }
+  .m-cost.free { background: var(--green-bg); color: var(--green); }
+  .m-cost.tax { background: var(--red-bg); color: var(--red); }
+  .m-desc { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+  .cd-bar {
+    position: absolute; left: 0; bottom: 0; height: 3px;
+    background: var(--gold); width: 0%; transition: width 0.2s linear;
+  }
+
+  /* 12-Primitive Collectible Trophy Case */
+  .trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 480px) { .trophy-grid { grid-template-columns: repeat(2, 1fr); } }
+  .trophy {
+    background: #111116;
+    border: 1px solid #25252d;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    color: #777267;
+    transition: 0.2s;
+    cursor: help;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .trophy .t-ico { font-size: 14px; filter: grayscale(1) opacity(0.45); transition: 0.2s; }
+  .trophy .t-lbl { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trophy.unlocked {
+    background: linear-gradient(180deg, rgba(53, 208, 127, 0.17), rgba(53, 208, 127, 0.06));
+    border-color: var(--green);
+    color: var(--ink);
+    box-shadow: 0 0 14px rgba(53, 208, 127, 0.22);
+  }
+  .trophy.unlocked .t-ico { filter: none; }
+  .trophy-explain {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: #0f0f13;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 36px;
+  }
+  .trophy-explain b { color: var(--green); }
+
+  /* Tabs: Strategy Lab & Agency Wiretap */
+  .tab-bar { display: flex; gap: 6px; }
+  .tab-btn {
+    cursor: pointer; background: #111115; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 700;
+  }
+  .tab-btn.active { background: var(--gold-dim); color: var(--gold2); border-color: var(--gold); }
+
+  .strat-row {
+    background: #101015; border: 1px solid var(--line); border-radius: 11px;
+    padding: 9px 11px; margin-bottom: 7px;
+  }
+  .strat-hdr { display: flex; justify-content: space-between; font-weight: 800; font-size: 12.5px; margin-bottom: 5px; }
+  .strat-bar-bg { height: 8px; background: #1d1d24; border-radius: 999px; overflow: hidden; }
+  .strat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); border-radius: 999px; transition: width 0.4s; }
+  .strat-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .wiretap-list {
+    max-height: 195px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .wt-item {
+    border-left: 3px solid var(--gold);
+    background: #101014;
+    padding: 6px 9px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+  }
+  .wt-item .wt-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold2); font-weight: 800; }
+  .wt-item .wt-title { font-weight: 700; color: var(--ink); }
+  .wt-item .wt-detail { color: var(--muted); font-size: 11.5px; }
+
+  /* Start Screen & Win/Lose Modal Overlays over the 3D Stage */
+  .stage-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    background: radial-gradient(circle at 50% 50%, rgba(10, 10, 14, 0.34), rgba(8, 8, 12, 0.66));
+    backdrop-filter: blur(1.5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .stage-modal.hidden { display: none; }
+
+  .modal-box {
+    width: min(100%, 490px);
+    max-height: 95%;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #1d1d24, #121217);
+    border: 1.5px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+  .modal-box.win-box { border-color: var(--green); box-shadow: 0 0 50px rgba(53, 208, 127, 0.28); }
+  .modal-box.lose-box { border-color: var(--red); box-shadow: 0 0 50px rgba(255, 107, 94, 0.25); }
+
+  .hero-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16); color: var(--gold2); border: 1px solid var(--gold-dim);
+  }
+  .modal-box h3 { margin: 8px 0 4px; font-size: 25px; line-height: 1.12; font-weight: 900; }
+  .modal-box p.lead { margin: 0 0 12px; color: #d5cebe; font-size: 13.5px; }
+
+  .kid-picker {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .kid-card {
+    cursor: pointer;
+    background: #111116; border: 1.5px solid var(--line);
+    border-radius: 11px; padding: 7px 6px; text-align: center;
+    transition: 0.14s; color: var(--ink);
+  }
+  .kid-card:hover { border-color: var(--gold); }
+  .kid-card.selected { border-color: var(--gold2); background: rgba(212, 175, 55, 0.16); }
+  .kid-card .k-emo { font-size: 19px; display: block; }
+  .kid-card .k-nm { font-size: 12px; font-weight: 800; display: block; margin-top: 2px; }
+  .kid-card .k-sub { font-size: 10px; color: var(--muted); display: block; }
+
+  .form-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+  .field-lbl { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+  input.g-in, select.g-in {
+    width: 100%; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid var(--line); background: #0c0c10; color: var(--ink);
+    font-size: 13px; font-weight: 600;
+  }
+
+  .cta-btn {
+    cursor: pointer; width: 100%;
+    padding: 12px 18px; border-radius: 12px; border: none;
+    background: linear-gradient(180deg, var(--gold2), var(--gold));
+    color: #171205; font-size: 15px; font-weight: 900;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+    transition: 0.15s;
+  }
+  .cta-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+  .cta-btn:disabled { opacity: 0.5; cursor: wait; }
+  .cta-btn.win-cta { background: linear-gradient(180deg, #5ef0a2, var(--green)); color: #071c10; box-shadow: 0 8px 22px rgba(53, 208, 127, 0.35); }
+
+  .sub-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; }
+  .link-btn {
+    cursor: pointer; background: transparent; border: none; color: var(--muted);
+    font-size: 12px; font-weight: 700; text-decoration: underline; padding: 2px 4px;
+  }
+  .link-btn:hover { color: var(--red); }
+
+  /* Score Breakdown Table on Win/Lose */
+  .rank-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-radius: 13px;
+    background: rgba(53, 208, 127, 0.13); border: 1px solid var(--green);
+    margin: 10px 0;
+  }
+  .lose-box .rank-banner { background: var(--red-bg); border-color: var(--red); }
+  .rank-title { font-size: 20px; font-weight: 900; color: var(--green); }
+  .lose-box .rank-title { color: var(--red); }
+  .receipt {
+    background: #0d0d11; border: 1px solid var(--line); border-radius: 11px;
+    padding: 8px 12px; margin-bottom: 12px; font-size: 12.5px;
+  }
+  .receipt-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #22222a; }
+  .receipt-row:last-child { border-bottom: none; font-weight: 900; font-size: 14px; color: var(--gold2); padding-top: 6px; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 40;
+  }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 12px; padding-top: 4px;
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="kicker">Inngest · 12 Days of [weird] Workflows</div>
-  <h1>Lost Sock <span class="gold">Recovery Agency</span></h1>
-  <p class="sub">One missing sock. Twelve production workflow primitives. A full operations
-  department — intake, a flaky matcher, parent approval, a dryer sleep, room-search lanes,
-  and an eval scoreboard — deployed before school.</p>
-  <p class="status" id="health">Checking Inngest…</p>
-</header>
-<main>
-  <section class="card">
-    <h2>Open a case</h2>
-    <label>Fictional kid</label>
-    <select id="kid">
-      <option value="maya|Maya (fictional)">Maya (fictional)</option>
-      <option value="leo|Leo (fictional)">Leo (fictional)</option>
-      <option value="sofia|Sofia (fictional)">Sofia (fictional)</option>
-      <option value="noah|Noah (fictional)">Noah (fictional)</option>
-    </select>
-    <label>Sock description</label>
-    <input id="description" value="Blue striped school sock, left foot">
-    <label>Urgency (priority)</label>
-    <select id="urgency">
-      <option value="leaving">Leaving in 5 minutes (priority 300)</option>
-      <option value="school" selected>School sock (priority 120)</option>
-      <option value="gym">Gym sock (priority 0)</option>
-    </select>
-    <label>Case note</label>
-    <input id="note" value="Last seen near the laundry basket">
-    <div class="row">
-      <button class="primary" id="open">Open case</button>
-      <button id="impossible" class="danger">File impossible case</button>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-shell">
+  <!-- TOP GAME HUD -->
+  <header class="hud-bar">
+    <div class="brand-block">
+      <div class="brand-icon">🧦</div>
+      <div>
+        <div class="brand-kicker">Lost Sock Recovery Agency · 12 Inngest Primitives</div>
+        <h1 class="brand-title">Sock Rescue: <span>5 Minutes to School</span></h1>
+      </div>
     </div>
-    <h2 style="margin-top:24px">Chaos controls</h2>
-    <div class="row">
-      <button id="approve">Approve search</button>
-      <button id="mash">Mash note edits ×8</button>
-      <button id="dryer">Dryer done</button>
-      <button id="dog">Dog has it (found)</button>
-      <button id="burst">Burst 24 sightings</button>
-      <button id="cancel" class="danger">Cancel case</button>
-      <button id="reset">Reset board</button>
+
+    <div class="bus-meter-wrap">
+      <div class="bus-meter-top">
+        <span id="busStatusLbl">🚌 SCHOOL BUS COUNTDOWN</span>
+        <span class="bus-clock" id="busClock">05:00</span>
+      </div>
+      <div class="bus-track">
+        <div class="bus-fill" id="busFill"></div>
+      </div>
     </div>
-    <p class="status" id="msg"></p>
-    <h2 style="margin-top:24px">Eval scoreboard</h2>
-    <div id="scoreboard" class="status">No scores yet. Strategy variants: laundry-first vs room-first.</div>
-  </section>
-  <section style="display:flex;flex-direction:column;gap:18px">
-    <div class="card">
-      <h2>Primitives firing live</h2>
-      <div class="badges" id="badges"></div>
-      <p class="status" id="caseStatus" style="margin-top:12px">No case yet — open one to light these up.</p>
-      <div id="foundCard"></div>
+
+    <div class="hud-stats">
+      <div class="stat-pill score-pill">
+        <span class="lbl">Score</span>
+        <span class="val" id="hudScore">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="lbl">Streak</span>
+        <span class="val" id="hudStreak">Day 1</span>
+      </div>
+      <button class="icon-btn" id="sfxBtn" title="Toggle synthesized game sound effects (muted by default)">🔇 SFX Off</button>
+      <button class="icon-btn danger-subtle" id="resetBtn" title="Wipe SQLite cases, scoreboard, and reset streak">↺ Reset</button>
     </div>
-    <div class="card">
-      <h2>House map</h2>
-      <div class="rooms" id="rooms"></div>
+  </header>
+
+  <!-- HONEST INNGEST UNREACHABLE BANNER -->
+  <div class="unreachable-banner" id="unreachableBanner">
+    <div>
+      <b>⚠ Inngest Engine Unreachable:</b>
+      <span id="unreachableMsg">Real workflows cannot start. Start the local Inngest Dev Server (see README) — this game never fakes workflow runs.</span>
     </div>
-    <div class="card">
-      <h2>Operations timeline</h2>
-      <div class="timeline" id="timeline"><p class="status">Waiting for a case…</p></div>
-    </div>
-  </section>
-</main>
-<footer>Fictional demo family only. Demo timings are accelerated (dryer ≈ 8s, debounce quiet period 3s,
-approval timeout 120s). Every badge above lights from a real Inngest function run — if Inngest is
-unreachable, this page says so instead of faking it.</footer>
+    <button class="icon-btn" id="retryHealthBtn">Retry Link</button>
+  </div>
+
+  <!-- MAIN 2-COLUMN GAMEPLAY AREA -->
+  <div class="game-grid">
+    <!-- LEFT: 3D SIMS CUTAWAY STAGE -->
+    <section class="stage-card">
+      <div class="viewport-wrap" id="viewportWrap">
+        <canvas id="glCanvas"></canvas>
+        <canvas id="hudCanvas"></canvas>
+
+        <!-- Live Engine & Phase Status -->
+        <div class="vp-top-left">
+          <div class="phase-chip">
+            <span class="led" id="healthLed"></span>
+            <span id="phaseText">Waking up Household Command…</span>
+          </div>
+          <div class="phase-chip" id="hunchChip" style="display:none">
+            🎯 Dad's Hunch: <b id="hunchName" style="color:var(--gold2)">Laundry room</b> <span style="color:var(--muted)">(+300 pts)</span>
+          </div>
+        </div>
+
+        <!-- Camera Preset Controls -->
+        <div class="vp-controls">
+          <button class="cam-btn" id="camRotBtn" title="Rotate dollhouse 90°">⟲ 90°</button>
+          <button class="cam-btn" id="camZoomInBtn" title="Zoom in">＋</button>
+          <button class="cam-btn" id="camZoomOutBtn" title="Zoom out">－</button>
+          <button class="cam-btn" id="camResetBtn" title="Reset Sims cutaway angle">🏠 View</button>
+        </div>
+
+        <!-- Live Primitive Achievement Toasts -->
+        <div class="toast-stack" id="toastStack"></div>
+
+        <!-- Controls Footer inside 3D stage -->
+        <div class="controls-hint">
+          <span class="hint-pill">Move Dad: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>Click Room</kbd> (stakes 🎯 Hunch)</span>
+          <span class="hint-pill">Camera: <kbd>Drag</kbd> to rotate · <kbd>Wheel</kbd> zoom</span>
+        </div>
+
+        <!-- START SCREEN OVERLAY -->
+        <div class="stage-modal" id="startModal">
+          <div class="modal-box">
+            <span class="hero-badge" id="startDayBadge">DAY 1 · THE BUS LEAVES IN 5:00</span>
+            <h3>One Missing Sock. Four Kids.</h3>
+            <p class="lead">You're Agent Dad. Guide Dad through the house with <b>Arrow Keys</b> or <b>Mouse Clicks</b> while triggering real Inngest workflow primitives to rescue the missing sock before the bus pulls away!</p>
+
+            <span class="field-lbl">1. Which fictional kid is missing a sock?</span>
+            <div class="kid-picker" id="kidPicker">
+              <button type="button" class="kid-card selected" data-kid="maya|Maya (fictional)" data-sock="Blue striped school sock, left foot">
+                <span class="k-emo">👧</span><span class="k-nm">Maya</span><span class="k-sub">Left stripe</span>
+              </button>
+              <button type="button" class="kid-card" data-kid="leo|Leo (fictional)" data-sock="Gold lightning varsity sock">
+                <span class="k-emo">👦</span><span class="k-nm">Leo</span><span class="k-sub">Varsity gold</span>
+              </button>
+              <button type="button" class="kid-card" data-kid="sofia|Sofia (fictional)" data-sock="Polka-dot science fair sock">
+                <span class="k-emo">👧🏽</span><span class="k-nm">Sofia</span><span class="k-sub">Polka-dot</span>
+              </button>
+              <button type="button" class="kid-card" data-kid="noah|Noah (fictional)" data-sock="Tiny dinosaur ankle sock">
+                <span class="k-emo">🧒</span><span class="k-nm">Noah</span><span class="k-sub">Dino sock</span>
+              </button>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="field-lbl" for="sockDesc">2. Missing Sock Clue</label>
+                <input class="g-in" id="sockDesc" value="Blue striped school sock, left foot">
+              </div>
+              <div>
+                <label class="field-lbl" for="urgencySel">3. Bus Urgency (Inngest Priority)</label>
+                <select class="g-in" id="urgencySel">
+                  <option value="leaving" selected>Bus in 5m! (Priority 300)</option>
+                  <option value="school">School Morning (Priority 120)</option>
+                  <option value="gym">Gym Class (Priority 0)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="cta-btn" id="startHuntBtn">🚨 START THE HUNT — BUS IN 5:00</button>
+
+            <div class="sub-actions">
+              <span id="bootHealthTxt" style="color:var(--muted)">Checking Inngest connection…</span>
+              <button type="button" class="link-btn" id="startTrapBtn" title="Test Fail-Fast NonRetriableError directly">Test "Already On Foot" Trap</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIN / LOSE ENDING OVERLAY -->
+        <div class="stage-modal hidden" id="endModal">
+          <div class="modal-box" id="endModalBox">
+            <span class="hero-badge" id="endKicker">MISSION COMPLETE</span>
+            <h3 id="endTitle">Sock Rescued Before the Bus!</h3>
+            <p class="lead" id="endLead">Found in the Dog Bed with 03:20 to spare.</p>
+
+            <div class="rank-banner">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700">Dad Rank Earned</div>
+                <div class="rank-title" id="endRank">🧦 SOCK WHISPERER</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:11px;color:var(--muted);font-weight:700">Trophies</div>
+                <div style="font-size:18px;font-weight:900;color:var(--gold2)" id="endBadgeCount">11 / 12</div>
+              </div>
+            </div>
+
+            <div class="receipt" id="endReceipt"></div>
+
+            <button class="cta-btn win-cta" id="playAgainBtn">▶ NEXT MORNING (STREAK +1)</button>
+            <div class="sub-actions" style="justify-content:center">
+              <button type="button" class="link-btn" id="closeOverlayBtn">Inspect 3D Board &amp; Wiretap</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIMATED BATCHING & DEBOUNCE VISUALIZER -->
+      <div class="mechanic-viz" id="mechanicViz">
+        <div id="vizLabel"><b>🏘️ Neighborhood Sightings Funnel:</b> 24 tips incoming…</div>
+        <div class="pips-wrap" id="vizPips"></div>
+      </div>
+
+      <!-- 6 CLICKABLE ROOM TILES (MIRRORS 3D ROOMS + HUNCH) -->
+      <div class="room-strip" id="roomStrip"></div>
+    </section>
+
+    <!-- RIGHT: MOVE DECK, 12-BADGE TROPHY CASE, STRATEGY LAB & WIRETAP -->
+    <aside class="right-col">
+      <!-- DAD'S MOVE DECK -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>🎮 Dad's Move Deck</h2>
+          <span id="moveFeedback" style="font-size:11.5px;color:var(--gold2);font-weight:700">Open a case to play moves</span>
+        </div>
+        <div class="moves-grid">
+          <button class="move-btn" id="btnApprove" disabled>
+            <div class="m-top">
+              <span class="m-title">✅ Give the Go-Ahead</span>
+              <span class="m-cost free">REQUIRED · +100</span>
+            </div>
+            <span class="m-desc">Releases <b>waitForEvent</b> once the sock-matcher locks on.</span>
+            <div class="cd-bar" id="cdApprove"></div>
+          </button>
+
+          <button class="move-btn" id="btnTextKids" disabled>
+            <div class="m-top">
+              <span class="m-title">📱 Text the Kids ×8</span>
+              <span class="m-cost free">FREE · +120</span>
+            </div>
+            <span class="m-desc">Spam 8 panic texts! <b>Debounce</b> collapses them into 1 plan.</span>
+            <div class="cd-bar" id="cdTextKids"></div>
+          </button>
+
+          <button class="move-btn" id="btnDryer" disabled>
+            <div class="m-top">
+              <span class="m-title">🌀 Check the Dryer</span>
+              <span class="m-cost tax">-25 PTS · WAKE</span>
+            </div>
+            <span class="m-desc">Races <b>sleepUntil</b> to wake the 8s dryer wait immediately.</span>
+            <div class="cd-bar" id="cdDryer"></div>
+          </button>
+
+          <button class="move-btn" id="btnNeighbors" disabled>
+            <div class="m-top">
+              <span class="m-title">🏘️ Ask Neighborhood</span>
+              <span class="m-cost free">+150 · BATCH 5</span>
+            </div>
+            <span class="m-desc">24 sightings collapse into <b>5 batched</b> DB writes (5+5+5+5+4).</span>
+            <div class="cd-bar" id="cdNeighbors"></div>
+          </button>
+
+          <button class="move-btn" id="btnDogShortcut" disabled>
+            <div class="m-top">
+              <span class="m-title">🐶 Blame the Dog</span>
+              <span class="m-cost tax">-350 SHORTCUT</span>
+            </div>
+            <span class="m-desc">Instant slobbery find! Fires <b>cancelOn</b> to stop live runs.</span>
+            <div class="cd-bar" id="cdDogShortcut"></div>
+          </button>
+
+          <button class="move-btn trap-style" id="btnTrap">
+            <div class="m-top">
+              <span class="m-title">🪤 "Check Their Foot!"</span>
+              <span class="m-cost tax">TRAP · -100</span>
+            </div>
+            <span class="m-desc">Files impossible claim → <b>Fail-Fast</b> rejects with 0 retries!</span>
+            <div class="cd-bar" id="cdTrap"></div>
+          </button>
+
+          <button class="move-btn giveup-style" id="btnGiveUp" disabled>
+            <span class="m-title">🏳️ Give Up: Wear Mismatched Socks</span>
+            <span class="m-cost tax">FORFEIT (CANCEL)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 12 COLLECTIBLE PRIMITIVE TROPHIES -->
+      <section class="card">
+        <div class="card-hdr">
+          <h2>🏆 Workflow Trophy Case</h2>
+          <span id="trophyCounter" style="font-size:12px;font-weight:900;color:var(--green)">0 / 12 Unlocked</span>
+        </div>
+        <div class="trophy-grid" id="trophyGrid"></div>
+        <div class="trophy-explain" id="trophyExplain">
+          Hover or unlock any trophy to see how that real Inngest primitive fired under the hood.
+        </div>
+      </section>
+
+      <!-- STRATEGY LAB (EVAL SCOREBOARD) & LIVE WIRETAP -->
+      <section class="card">
+        <div class="card-hdr">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="lab">🧪 Strategy Lab (Evals)</button>
+            <button class="tab-btn" data-tab="wiretap">📡 Agency Wiretap</button>
+          </div>
+          <span id="activeVariantPill" style="font-size:11px;color:var(--gold2);font-weight:700"></span>
+        </div>
+
+        <div id="tabLab">
+          <div id="strategyLabBody" style="font-size:12.5px;color:var(--muted)">
+            Inngest <b>group.experiment</b> splits rescues 50/50 between <b>Laundry-First</b> and <b>Room-First</b>, then grades real outcomes via <b>create_defer</b>. Complete a rescue to populate stats!
+          </div>
+        </div>
+
+        <div id="tabWiretap" style="display:none">
+          <div class="wiretap-list" id="wiretapList">
+            <div style="color:var(--muted);font-size:12px">Waiting for real Inngest events…</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    Fictional demo family only · Powered by live Inngest Python SDK 0.5.21 runs (zero simulated fallbacks) · Server approval timeout 600s.
+  </footer>
+</div>
+
 <script>
-let caseId = null;
-const $ = id => document.getElementById(id);
-async function api(path, opts={}) {
-  const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
-  const body = await r.json().catch(()=>({}));
-  if (!r.ok) throw new Error(body.error || body.detail || ('HTTP '+r.status));
-  return body;
-}
-function say(text, cls='') { $('msg').innerHTML = `<span class="${cls}">${text}</span>`; }
-async function act(fn, ok) { try { await fn(); if(ok) say(ok,'ok'); } catch(e){ say(e.message,'warn'); } refresh(); }
+(() => {
+  'use strict';
 
-$('open').onclick = () => act(async () => {
-  const [kidId,kidName] = $('kid').value.split('|');
-  const r = await api('/api/cases', {method:'POST', body: JSON.stringify({
-    kidId, kidName, description:$('description').value, urgency:$('urgency').value,
-    note:$('note').value, deadlineMinutes:20, dryerSeconds:8, approvalTimeoutSeconds:600})});
-  caseId = r.case.caseId;
-}, 'Case opened. Mash note edits, then Approve.');
-$('impossible').onclick = () => act(async () => {
-  const r = await api('/api/cases', {method:'POST', body: JSON.stringify({
-    kidId:'maya', kidName:'Maya (fictional)', description:'', urgency:'school',
-    alreadyOnFoot:true, deadlineMinutes:0})});
-  caseId = r.case.caseId;
-}, 'Impossible case filed — watch fail-fast reject it with no retries.');
-$('approve').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/approve`,{method:'POST'}),'Approved.');
-$('dryer').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/dryer-done`,{method:'POST'}),'Dryer-done event sent.');
-$('dog').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/found`,{method:'POST',
-  body:JSON.stringify({location:'Dog bed (chaos button)'})}),'Sock found — in-flight work cancels.');
-$('cancel').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/cancel`,{method:'POST'}),'Case cancelled.');
-$('burst').onclick = () => caseId && act(()=>api(`/api/cases/${caseId}/sightings-burst?count=24`,{method:'POST'}),
-  '24 sightings sent — watch batching collapse the writes.');
-$('reset').onclick = () => act(async()=>{ await api('/api/reset',{method:'POST'}); caseId=null; },'Board reset.');
-$('mash').onclick = () => caseId && act(async () => {
-  const notes = ['Last seen','Last seen near','Last seen near the','Last seen near the laundry',
-    'Last seen near the laundry basket','Wait — maybe the dog','Definitely check the dog',
-    'FINAL: dog bed, then laundry'];
-  for (const note of notes) {
-    await api(`/api/cases/${caseId}/note`, {method:'POST', body:JSON.stringify({note})});
-    await new Promise(r=>setTimeout(r,250));
+  /* =========================================================================
+     1. METADATA, PRIMITIVE EXPLANATIONS & GAME CONSTANTS
+     ========================================================================= */
+  const PRIMITIVE_INFO = {
+    'durable-steps':  { ico: '🧱', short: 'Durable Steps',   line: 'Durable Steps: Validation & profiling saved as checkpoints — never re-run on retry.' },
+    'fail-fast':      { ico: '💥', short: 'Fail Fast',       line: 'Fail Fast: Impossible sock claim rejected with 0 retries + 1 on_failure alert!' },
+    'invoke':         { ico: '📞', short: 'Step Invoke',     line: 'Invoke: Flaky sock-matcher failed 3× and succeeded on try #4 without restarting Dad.' },
+    'wait-for-event': { ico: '🚦', short: 'Wait for Event',  line: 'Wait for Event: Search paused durably until Dad gave the exact case Go-Ahead.' },
+    'sleep-cancel':   { ico: '⏲️', short: 'Sleep + Cancel',  line: 'Sleep + Cancel: Slept on the 8s dryer cycle, racing early wake-up & instant cancel.' },
+    'concurrency':    { ico: '🛣️', short: 'Concurrency',     line: 'Concurrency Keys: Capped at 3 active room lanes (1 per kid) so nobody starves.' },
+    'throttling':     { ico: '🎚️', short: 'Throttling',      line: 'Throttling: Paced room searches to 4 starts / 10s instead of trampling the house.' },
+    'debounce':       { ico: '💬', short: 'Debounce',        line: 'Debounce: 8 panicked texts to the kids collapsed into 1 calm search-plan update.' },
+    'fan-out':        { ico: '📡', short: 'Fan-Out',         line: 'Fan-Out: 6 independent room runs launched — dog-bed retry never re-ran other rooms.' },
+    'priority':       { ico: '⚡', short: 'Priority',        line: 'Priority: Urgent "bus leaving" socks jumped ahead of low-priority gym socks.' },
+    'batching':       { ico: '📦', short: 'Batching',        line: 'Batching: 24 neighbor sightings collapsed into 5 neat DB writes (max_size=5).' },
+    'agent-evals':    { ico: '🧪', short: 'Agent Evals',     line: 'Agent Evals: A/B bucketed Laundry-First vs Room-First & scored real found outcome.' }
+  };
+
+  const ROOM_LAYOUT = [
+    { id: 'laundry',   label: 'Laundry Room',  short: 'Laundry',   x: -1.35, z: -0.58, w: 1.24, d: 0.96, icon: '🧺' },
+    { id: 'bedroom',   label: 'Bedroom Floor', short: 'Bedroom',   x:  0.00, z: -0.58, w: 1.24, d: 0.96, icon: '🛏️' },
+    { id: 'under-bed', label: 'Under the Bed', short: 'Under Bed', x:  1.35, z: -0.58, w: 1.24, d: 0.96, icon: '🔦' },
+    { id: 'dog-bed',   label: 'Dog Bed',       short: 'Dog Nook',  x: -1.35, z:  0.46, w: 1.24, d: 0.96, icon: '🐶' },
+    { id: 'backpack',  label: 'Backpack',      short: 'Backpack',  x:  0.00, z:  0.46, w: 1.24, d: 0.96, icon: '🎒' },
+    { id: 'car',       label: 'Car Footwell',  short: 'Carport',   x:  1.35, z:  0.46, w: 1.24, d: 0.96, icon: '🚗' }
+  ];
+
+  const KID_STYLES = {
+    maya:  { shirt: [0.88, 0.72, 0.28], hair: [0.16, 0.12, 0.09], name: 'Maya' },
+    leo:   { shirt: [0.22, 0.24, 0.30], hair: [0.28, 0.18, 0.10], name: 'Leo' },
+    sofia: { shirt: [0.95, 0.92, 0.84], hair: [0.12, 0.10, 0.10], name: 'Sofia' },
+    noah:  { shirt: [0.21, 0.81, 0.50], hair: [0.36, 0.24, 0.12], name: 'Noah' }
+  };
+
+  const $ = id => document.getElementById(id);
+
+  /* =========================================================================
+     2. SYNTHESIZED WEBAUDIO SFX (MUTED BY DEFAULT, ZERO EXTERNAL ASSETS)
+     ========================================================================= */
+  let sfxEnabled = false;
+  let audioCtx = null;
+
+  function playTone(freqs, type = 'triangle', dur = 0.11, vol = 0.08) {
+    if (!sfxEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * (dur * 0.75));
+        gain.gain.setValueAtTime(vol, now + idx * (dur * 0.75));
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * (dur * 0.75) + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * (dur * 0.75));
+        osc.stop(now + idx * (dur * 0.75) + dur + 0.02);
+      });
+    } catch (_) { /* ignore audio policy errors */ }
   }
-}, '8 edits sent. Debounce regenerates once, ~3s after you stop.');
 
-async function refresh() {
-  try {
-    const h = await api('/api/health');
-    $('health').innerHTML = h.mode === 'cloud'
-      ? 'Mode: <b>Inngest Cloud</b>'
-      : (h.inngestReachable
-          ? 'Mode: <b>local Dev Server</b> · <span class="ok">reachable</span>'
-          : 'Mode: local Dev Server · <span class="warn">NOT reachable — start it (see README); workflows will not run</span>');
-    const s = await api('/api/state' + (caseId ? `?caseId=${caseId}` : ''));
-    if (s.case && !caseId) caseId = s.case.caseId;
-    $('badges').innerHTML = s.primitives.map(([id,label]) =>
-      `<span class="badge ${s.badges.includes(id)?'lit':''}">${label}</span>`).join('');
-    if (s.case) {
-      const c = s.case;
-      $('caseStatus').innerHTML = `Case <b>${c.caseId}</b> · status <span class="pill">${c.status}</span>` +
-        (c.variant ? ` · strategy <b>${c.variant}</b>` : '') +
-        ` · ${c.description || '(no description)'} · ${c.kidName}`;
-      $('foundCard').innerHTML = c.status === 'found'
-        ? `<div class="found-card" style="margin-top:12px"><b>Recovered.</b> Found at ${c.foundLocation}. ` +
-          `One sock, twelve primitives, zero duplicate room searches.</div>` : '';
-      $('rooms').innerHTML = Object.entries(c.rooms||{}).map(([room,state]) =>
-        `<div class="room ${state}"><div class="name">${s.roomLabels[room]||room}</div>` +
-        `<div class="state">${state}</div></div>`).join('');
+  const sfx = {
+    click:  () => playTone([520, 660], 'sine', 0.07, 0.06),
+    badge:  () => playTone([587, 784, 1046], 'triangle', 0.11, 0.08),
+    win:    () => playTone([523, 659, 784, 1046, 1318], 'triangle', 0.14, 0.10),
+    fail:   () => playTone([240, 185, 140], 'sawtooth', 0.16, 0.08),
+    step:   () => playTone([320], 'sine', 0.04, 0.025)
+  };
+
+  $('sfxBtn').onclick = () => {
+    sfxEnabled = !sfxEnabled;
+    $('sfxBtn').textContent = sfxEnabled ? '🔊 SFX On' : '🔇 SFX Off';
+    if (sfxEnabled) sfx.click();
+  };
+
+  /* =========================================================================
+     3. GAME STATE & SCORING ENGINE
+     ========================================================================= */
+  const game = {
+    phase: 'start',          // 'start' | 'playing' | 'won' | 'lost'
+    caseId: null,
+    trapCaseId: null,
+    trapResolved: false,
+    selectedKid: 'maya|Maya (fictional)',
+    kidId: 'maya',
+    streak: 0,               // consecutive wins
+    busTotalSec: 300,        // 5:00 displayed on bus clock
+    busLeftSec: 300,
+    busSpeedMult: 2.5,       // 5:00 Morning Rush = 120s real time on Day 1
+    lastTickMs: performance.now(),
+    timeoutCancelling: false,
+
+    // Live synced backend data
+    inngestOk: null,
+    healthMode: 'checking',
+    caseData: null,
+    rooms: { laundry: 'queued', bedroom: 'queued', 'under-bed': 'queued', 'dog-bed': 'queued', car: 'queued', backpack: 'queued' },
+    roomOrder: [],
+    timeline: [],
+    batches: [],
+    unlockedBadges: new Set(),
+    seenRoomAssists: new Set(),
+    dogRetrySeen: false,
+
+    // Move tracking & score components
+    hunchRoom: 'laundry',
+    usedDogShortcut: false,
+    approvedAtMs: 0,
+    awaitingSinceMs: 0,
+    quickApproveBonus: 0,
+    debounceBonus: 0,
+    batchBonus: 0,
+    onSceneBonus: 0,
+    movePenalties: 0,
+    cooldowns: {},
+
+    // Dad 3D character physics & controls
+    dad: {
+      x: 0.0, z: 0.55,
+      targetX: null, targetZ: null,
+      angle: 0,
+      walkCycle: 0,
+      isMoving: false,
+      currentRoom: 'backpack',
+      bubble: '☕ Ready! Pick a kid & start the 5:00 hunt!',
+      bubbleUntil: 0,
+      ringX: 0, ringZ: 0, ringAlpha: 0
+    },
+    floats: [] // 3D floating score popups {x, y, z, text, color, life}
+  };
+
+  function setBubble(text, durMs = 4500) {
+    game.dad.bubble = text;
+    game.dad.bubbleUntil = performance.now() + durMs;
+  }
+
+  function addFloat(x, z, text, color = '#35d07f') {
+    const stackOffset = Math.min(game.floats.length, 4) * 0.26;
+    game.floats.push({ x, y: 0.65 + stackOffset, z, text, color, life: 1.05 });
+  }
+
+  function showToast(html, isTrap = false) {
+    const stack = $('toastStack');
+    const el = document.createElement('div');
+    el.className = 'unlock-toast' + (isTrap ? ' trap-toast' : '');
+    el.innerHTML = html;
+    stack.appendChild(el);
+    while (stack.children.length > 2) stack.removeChild(stack.firstChild);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 3400);
+  }
+
+  function computeLiveScore(includeWinBonus = false) {
+    const badgePts = game.unlockedBadges.size * 100;
+    const base = includeWinBonus ? (game.usedDogShortcut ? 150 : 500) : 0;
+    const timeBonus = includeWinBonus
+      ? Math.round(Math.max(0, game.busLeftSec) * (game.usedDogShortcut ? 1.5 : 3.2))
+      : 0;
+    const foundRoomId = Object.keys(game.rooms).find(k => game.rooms[k] === 'found');
+    const hunchPts = (includeWinBonus && !game.usedDogShortcut && foundRoomId && foundRoomId === game.hunchRoom) ? 300 : 0;
+    const raw = Math.max(0,
+      base + timeBonus + badgePts + hunchPts +
+      game.quickApproveBonus + game.debounceBonus + game.batchBonus +
+      game.onSceneBonus + game.movePenalties
+    );
+    const mult = 1 + Math.min(game.streak, 4) * 0.25;
+    return {
+      base, timeBonus, badgePts, hunchPts,
+      bonuses: game.quickApproveBonus + game.debounceBonus + game.batchBonus + game.onSceneBonus,
+      penalties: game.movePenalties,
+      mult,
+      total: Math.round(raw * mult)
+    };
+  }
+
+  function rankForScore(score) {
+    if (score >= 2300) return '🧦 SOCK WHISPERER (S-Rank)';
+    if (score >= 1700) return '🏆 LAUNDRY LEGEND (A-Rank)';
+    if (score >= 1100) return '☕ CARPOOL CAPTAIN (B-Rank)';
+    return '🐶 BACON NEGOTIATOR (C-Rank)';
+  }
+
+  function formatClock(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  /* =========================================================================
+     4. COOLDOWNS & UI HELPERS
+     ========================================================================= */
+  function startCooldown(key, barId, btnId, ms) {
+    const end = performance.now() + ms;
+    game.cooldowns[key] = { end, total: ms, barId, btnId };
+  }
+
+  function isOnCooldown(key) {
+    const c = game.cooldowns[key];
+    return c && performance.now() < c.end;
+  }
+
+  function updateCooldownBars(now) {
+    for (const key of Object.keys(game.cooldowns)) {
+      const c = game.cooldowns[key];
+      const bar = $(c.barId);
+      if (!bar) continue;
+      const rem = c.end - now;
+      if (rem <= 0) {
+        bar.style.width = '0%';
+        delete game.cooldowns[key];
+        syncMoveButtons();
+      } else {
+        bar.style.width = `${(rem / c.total) * 100}%`;
+      }
     }
-    $('timeline').innerHTML = s.timeline.length ? s.timeline.slice().reverse().map(t =>
-      `<div class="event"><div class="tag">${t.primitive}</div><div class="title">${t.title}</div>` +
-      `<div class="detail">${t.detail}</div></div>`).join('')
-      : '<p class="status">Waiting for a case…</p>';
-    if (s.scoreboard.length) {
-      $('scoreboard').innerHTML = '<table><tr><th>Variant</th><th>Score</th><th>n</th><th>Avg</th></tr>' +
-        s.scoreboard.map(r=>`<tr><td>${r.variant}</td><td>${r.name}</td><td>${r.n}</td><td>${Number(r.avg_value).toFixed(2)}</td></tr>`).join('') +
-        '</table>' + (s.batches.length ? `<p>Sighting batches written: ${s.batches.map(b=>b.size).join(' + ')} (one write each)</p>` : '');
+  }
+
+  function syncMoveButtons() {
+    const playing = game.phase === 'playing' && !!game.caseId;
+    const st = game.caseData ? game.caseData.status : '';
+    const waitingApproval = playing && (st === 'awaiting-approval' ||
+      (game.timeline.some(t => t.primitive === 'wait-for-event') && !game.timeline.some(t => t.title.includes('approved'))));
+    const sleepingDryer = playing && game.timeline.some(t => t.title.includes('Sleeping until the dryer')) &&
+      !game.timeline.some(t => t.title.includes('Awake: dryer phase'));
+
+    $('btnApprove').disabled = !playing || isOnCooldown('approve') || (st !== 'awaiting-approval' && st !== 'matching' && st !== 'intake');
+    $('btnApprove').classList.toggle('highlight-ready', Boolean(waitingApproval));
+
+    $('btnTextKids').disabled = !playing || isOnCooldown('text');
+    $('btnDryer').disabled = !playing || isOnCooldown('dryer');
+    $('btnDryer').classList.toggle('highlight-ready', Boolean(sleepingDryer));
+
+    $('btnNeighbors').disabled = !playing || isOnCooldown('neighbors');
+    $('btnDogShortcut').disabled = !playing || isOnCooldown('dog');
+    $('btnTrap').disabled = isOnCooldown('trap') || game.inngestOk === false;
+    $('btnGiveUp').disabled = !playing;
+  }
+
+  /* =========================================================================
+     5. API CALLS & REAL INNGEST WORKFLOW MOVES
+     ========================================================================= */
+  async function api(path, opts = {}) {
+    const r = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || body.detail || (`HTTP ${r.status}`));
+    return body;
+  }
+
+  function setMoveMsg(txt, color = 'var(--gold2)') {
+    const el = $('moveFeedback');
+    el.textContent = txt;
+    el.style.color = color;
+  }
+
+  // Kid picker on start screen
+  document.querySelectorAll('.kid-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.kid-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      game.selectedKid = card.dataset.kid;
+      game.kidId = game.selectedKid.split('|')[0];
+      $('sockDesc').value = card.dataset.sock;
+      sfx.click();
+    });
+  });
+
+  // Tab switching (Strategy Lab vs Wiretap)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const isLab = btn.dataset.tab === 'lab';
+      $('tabLab').style.display = isLab ? 'block' : 'none';
+      $('tabWiretap').style.display = isLab ? 'none' : 'block';
+    });
+  });
+
+  // START THE HUNT (POST /api/cases)
+  $('startHuntBtn').onclick = async () => {
+    const btn = $('startHuntBtn');
+    btn.disabled = true;
+    btn.textContent = '🚀 Contacting Inngest Intake…';
+    sfx.click();
+    try {
+      const [kidId, kidName] = game.selectedKid.split('|');
+      const desc = $('sockDesc').value.trim() || 'Blue striped school sock, left foot';
+      const urgency = $('urgencySel').value;
+      const r = await api('/api/cases', {
+        method: 'POST',
+        body: JSON.stringify({
+          kidId,
+          kidName,
+          description: desc,
+          urgency,
+          note: `Dad's initial hunch: ${game.hunchRoom}`,
+          deadlineMinutes: 20,
+          dryerSeconds: 8,
+          approvalTimeoutSeconds: 600
+        })
+      });
+
+      // Reset round state
+      game.caseId = r.case.caseId;
+      game.caseData = r.case;
+      game.kidId = kidId;
+      game.phase = 'playing';
+      game.timeoutCancelling = false;
+      game.usedDogShortcut = false;
+      game.quickApproveBonus = 0;
+      game.debounceBonus = 0;
+      game.batchBonus = 0;
+      game.onSceneBonus = 0;
+      game.movePenalties = 0;
+      game.awaitingSinceMs = 0;
+      game.dogRetrySeen = false;
+      game.seenRoomAssists.clear();
+      game.rooms = { laundry: 'queued', bedroom: 'queued', 'under-bed': 'queued', 'dog-bed': 'queued', car: 'queued', backpack: 'queued' };
+      game.roomOrder = [];
+      game.batches = [];
+      $('mechanicViz').classList.remove('active');
+
+      // Difficulty scaling with consecutive rescue streak
+      game.busTotalSec = Math.max(180, 300 - game.streak * 45);
+      game.busLeftSec = game.busTotalSec;
+      game.lastTickMs = performance.now();
+
+      $('startModal').classList.add('hidden');
+      $('endModal').classList.add('hidden');
+      $('hunchChip').style.display = 'inline-flex';
+      setBubble(`🚨 Case opened for ${KID_STYLES[kidId]?.name || 'kid'}! Walk to your 🎯 Hunch room!`);
+      setMoveMsg('Matcher running… Spam "Text the Kids ×8" while waiting!');
+      syncMoveButtons();
+      await pollState();
+    } catch (err) {
+      $('unreachableBanner').classList.add('visible');
+      $('unreachableMsg').textContent = err.message;
+      setMoveMsg('Cannot start: Inngest unreachable', 'var(--red)');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = `🚨 START THE HUNT — BUS IN ${formatClock(Math.max(180, 300 - game.streak * 45))}`;
     }
-  } catch(e) { /* keep polling */ }
-}
-refresh(); setInterval(refresh, 1500);
+  };
+
+  // MOVE 1: GIVE THE GO-AHEAD (POST /api/cases/{id}/approve)
+  $('btnApprove').onclick = async () => {
+    if (!game.caseId || isOnCooldown('approve')) return;
+    sfx.click();
+    startCooldown('approve', 'cdApprove', 'btnApprove', 3000);
+    syncMoveButtons();
+    try {
+      await api(`/api/cases/${game.caseId}/approve`, { method: 'POST' });
+      const fast = game.awaitingSinceMs > 0 && (performance.now() - game.awaitingSinceMs < 6500);
+      game.quickApproveBonus = fast ? 175 : 100;
+      addFloat(game.dad.x, game.dad.z, fast ? '+175 QUICK GO-AHEAD!' : '+100 APPROVED!', '#f2d57e');
+      setBubble('✅ Search approved! Waiting on dryer cycle — or pop the dryer door!');
+      setMoveMsg(fast ? 'Quick-Draw Go-Ahead! (+175 pts)' : 'Go-Ahead sent! (+100 pts)', 'var(--green)');
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // MOVE 2: TEXT THE KIDS x8 (DEBOUNCE)
+  $('btnTextKids').onclick = async () => {
+    if (!game.caseId || isOnCooldown('text')) return;
+    sfx.click();
+    startCooldown('text', 'cdTextKids', 'btnTextKids', 6000);
+    syncMoveButtons();
+
+    const texts = [
+      '📱 "KIDS! Where is the left sock?!"',
+      '📱 "Check under the pillows!"',
+      '📱 "Wait did someone wear it yesterday?"',
+      '📱 "Maya says check laundry"',
+      '📱 "Leo says Barnaby chewed something"',
+      '📱 "Sofia says check the backpack"',
+      '📱 "Noah says check the car"',
+      `📱 "FINAL PLAN: focus on ${ROOM_LAYOUT.find(r => r.id === game.hunchRoom)?.label || 'Dog Bed'}!"`
+    ];
+    const viz = $('mechanicViz');
+    viz.classList.add('active');
+    $('vizLabel').innerHTML = '<b>📱 Group Chat Spam (8 edits):</b> Debounce waits 3s of quiet → 1 run!';
+    $('vizPips').innerHTML = '';
+
+    try {
+      for (let i = 0; i < texts.length; i++) {
+        const pip = document.createElement('span');
+        pip.className = 'batch-pill';
+        pip.style.borderColor = 'var(--gold)';
+        pip.style.color = 'var(--gold2)';
+        pip.textContent = `💬 #${i + 1}`;
+        $('vizPips').appendChild(pip);
+        setBubble(texts[i], 1400);
+        await api(`/api/cases/${game.caseId}/note`, {
+          method: 'POST',
+          body: JSON.stringify({ note: texts[i] })
+        });
+        await new Promise(r => setTimeout(r, 200));
+      }
+      setMoveMsg('8 texts sent! Watch Debounce collapse them in ~3s…');
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // MOVE 3: CHECK THE DRYER (WAKE SLEEP EARLY)
+  $('btnDryer').onclick = async () => {
+    if (!game.caseId || isOnCooldown('dryer')) return;
+    sfx.click();
+    startCooldown('dryer', 'cdDryer', 'btnDryer', 10000);
+    syncMoveButtons();
+    try {
+      await api(`/api/cases/${game.caseId}/dryer-done`, { method: 'POST' });
+      game.movePenalties -= 25;
+      // Walk Dad over to Laundry dryer!
+      walkDadTo(-1.35, -0.52, 'laundry', false);
+      addFloat(-1.35, -0.52, '-25 WRINKLE TAX (WAKE EARLY!)', '#f2d57e');
+      setBubble('🌀 Popped the dryer door early! Room fan-out launching!');
+      setMoveMsg('Dryer sleep woken early! (-25 pts, saved ~8s!)', 'var(--gold2)');
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // MOVE 4: ASK THE NEIGHBORHOOD (24 SIGHTINGS -> 5 BATCHED WRITES)
+  $('btnNeighbors').onclick = async () => {
+    if (!game.caseId || isOnCooldown('neighbors')) return;
+    sfx.click();
+    startCooldown('neighbors', 'cdNeighbors', 'btnNeighbors', 15000);
+    syncMoveButtons();
+
+    const viz = $('mechanicViz');
+    viz.classList.add('active');
+    $('vizLabel').innerHTML = '<b>🏘️ 24 Neighbor Tips Sent:</b> Collapsing into maxSize=5 batches…';
+    $('vizPips').innerHTML = Array.from({ length: 24 }, (_, i) =>
+      `<span class="sighting-pip" id="spip-${i}"></span>`
+    ).join('');
+
+    try {
+      await api(`/api/cases/${game.caseId}/sightings-burst?count=24`, { method: 'POST' });
+      setBubble('🏘️ Neighborhood group chat flooded with 24 sock sightings!');
+      setMoveMsg('24 sightings sent — watch Batching write 5+5+5+5+4!');
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // MOVE 5: BLAME THE DOG (SHORTCUT -> SOCK FOUND + CANCEL IN-FLIGHT)
+  $('btnDogShortcut').onclick = async () => {
+    if (!game.caseId || isOnCooldown('dog')) return;
+    sfx.click();
+    startCooldown('dog', 'cdDogShortcut', 'btnDogShortcut', 10000);
+    syncMoveButtons();
+    try {
+      game.usedDogShortcut = true;
+      game.movePenalties -= 350;
+      walkDadTo(-1.35, 0.46, 'dog-bed', false);
+      await api(`/api/cases/${game.caseId}/found`, {
+        method: 'POST',
+        body: JSON.stringify({ location: 'Barnaby\'s Dog Bed (Bacon Bribe Shortcut)' })
+      });
+      addFloat(-1.35, 0.46, '-350 SLOBBERY SHORTCUT', '#ff6b5e');
+      setBubble('🐶 Bribed Barnaby with bacon! Got a slobbery sock — cancelling search!');
+      setMoveMsg('Dog shortcut taken! In-flight intake cancelled via cancelOn.', 'var(--gold2)');
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // MOVE 6: TRAP MOVE — "CHECK THEIR FOOT!" (IMPOSSIBLE CASE -> FAIL-FAST)
+  async function fireImpossibleTrap() {
+    if (isOnCooldown('trap')) return;
+    startCooldown('trap', 'cdTrap', 'btnTrap', 12000);
+    syncMoveButtons();
+    try {
+      const r = await api('/api/cases', {
+        method: 'POST',
+        body: JSON.stringify({
+          kidId: game.kidId || 'maya',
+          kidName: 'Maya (fictional)',
+          description: '',
+          urgency: 'school',
+          alreadyOnFoot: true,
+          deadlineMinutes: 0
+        })
+      });
+      game.trapCaseId = r.case.caseId;
+      game.trapResolved = false;
+      if (game.phase === 'playing') {
+        game.movePenalties -= 100;
+        game.busLeftSec = Math.max(4, game.busLeftSec - 20);
+      }
+      setBubble('🤨 "Wait… look down! Is that sock ALREADY on your foot?!"');
+      setMoveMsg('Filing impossible claim with Agency… waiting for Fail-Fast!', 'var(--red)');
+    } catch (e) {
+      $('unreachableBanner').classList.add('visible');
+      $('unreachableMsg').textContent = e.message;
+      setMoveMsg(e.message, 'var(--red)');
+    }
+  }
+  $('btnTrap').onclick = fireImpossibleTrap;
+  $('startTrapBtn').onclick = fireImpossibleTrap;
+
+  // MOVE 7: GIVE UP — WEAR MISMATCHED SOCKS (CANCEL CASE -> LOSE)
+  $('btnGiveUp').onclick = async () => {
+    if (!game.caseId) return;
+    sfx.fail();
+    try {
+      await api(`/api/cases/${game.caseId}/cancel`, { method: 'POST' });
+      setBubble('🏳️ "Fine! Put on one green polka-dot sock and get on the bus!"');
+      triggerEnding('lost', 'Mismatched Walk of Shame!',
+        'You forfeited the hunt. Inngest cancelled the live workflow cleanly via cancelOn.');
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  // RESET BOARD
+  $('resetBtn').onclick = async () => {
+    sfx.click();
+    try {
+      await api('/api/reset', { method: 'POST' });
+      game.caseId = null;
+      game.trapCaseId = null;
+      game.caseData = null;
+      game.streak = 0;
+      game.unlockedBadges.clear();
+      game.timeline = [];
+      game.batches = [];
+      game.rooms = { laundry: 'queued', bedroom: 'queued', 'under-bed': 'queued', 'dog-bed': 'queued', car: 'queued', backpack: 'queued' };
+      game.phase = 'start';
+      $('hudScore').textContent = '0';
+      $('hudStreak').textContent = 'Day 1';
+      $('busClock').textContent = '05:00';
+      $('busFill').style.width = '100%';
+      $('mechanicViz').classList.remove('active');
+      $('endModal').classList.add('hidden');
+      $('startModal').classList.remove('hidden');
+      $('startDayBadge').textContent = 'DAY 1 · THE BUS LEAVES IN 5:00';
+      $('trophyExplain').textContent = 'Hover or unlock any trophy to see how that real Inngest primitive fired under the hood.';
+      $('toastStack').innerHTML = '';
+      confettiPieces = [];
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      setBubble('🧹 Agency memory wiped clean! Ready for Day 1.');
+      renderTrophies();
+      renderRoomStrip();
+      syncMoveButtons();
+      pollState();
+    } catch (e) { setMoveMsg(e.message, 'var(--red)'); }
+  };
+
+  $('retryHealthBtn').onclick = () => pollState();
+
+  /* =========================================================================
+     6. WIN / LOSE ENDINGS & CONFETTI
+     ========================================================================= */
+  const confCanvas = $('confettiCanvas');
+  const confCtx = confCanvas.getContext('2d');
+  let confettiPieces = [];
+
+  function spawnConfetti() {
+    confCanvas.width = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+    const palette = ['#35d07f', '#f2d57e', '#d4af37', '#f7f3e8'];
+    confettiPieces = Array.from({ length: 110 }, () => ({
+      x: Math.random() * confCanvas.width,
+      y: -20 - Math.random() * 180,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: 2.4 + Math.random() * 4.2,
+      sz: 6 + Math.random() * 7,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.2,
+      col: palette[Math.floor(Math.random() * palette.length)]
+    }));
+  }
+
+  function stepConfetti() {
+    if (!confettiPieces.length) return;
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    confettiPieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      confCtx.save();
+      confCtx.translate(p.x, p.y);
+      confCtx.rotate(p.rot);
+      confCtx.fillStyle = p.col;
+      confCtx.fillRect(-p.sz / 2, -p.sz / 3, p.sz, p.sz * 0.66);
+      confCtx.restore();
+    });
+    confettiPieces = confettiPieces.filter(p => p.y < confCanvas.height + 30);
+    if (!confettiPieces.length) confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  }
+
+  function triggerEnding(kind, title, subtitle) {
+    if (game.phase === 'won' || game.phase === 'lost') return;
+    game.phase = kind;
+    syncMoveButtons();
+
+    const box = $('endModalBox');
+    const sc = computeLiveScore(kind === 'won');
+    $('hudScore').textContent = sc.total.toLocaleString();
+
+    if (kind === 'won') {
+      sfx.win();
+      spawnConfetti();
+      box.className = 'modal-box win-box';
+      $('endKicker').textContent = `DAY ${game.streak + 1} RESCUE COMPLETE!`;
+      $('endTitle').textContent = title;
+      $('endLead').textContent = subtitle;
+      $('endRank').textContent = rankForScore(sc.total);
+      $('playAgainBtn').className = 'cta-btn win-cta';
+      $('playAgainBtn').textContent = `▶ NEXT MORNING — DAY ${game.streak + 2} (${(1 + Math.min(game.streak + 1, 4) * 0.25).toFixed(2)}× SCORE)`;
+    } else {
+      confettiPieces = [];
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      sfx.fail();
+      box.className = 'modal-box lose-box';
+      $('endKicker').textContent = 'MORNING CATASTROPHE';
+      $('endTitle').textContent = title;
+      $('endLead').textContent = subtitle;
+      $('endRank').textContent = '🦶 BAREFOOT BANDIT';
+      $('playAgainBtn').className = 'cta-btn';
+      $('playAgainBtn').textContent = '🔄 TRY AGAIN (DAY 1)';
+    }
+
+    $('endBadgeCount').textContent = `${game.unlockedBadges.size} / 12`;
+    $('endReceipt').innerHTML = `
+      <div class="receipt-row"><span>Rescue Base ${game.usedDogShortcut ? '(Dog Shortcut)' : ''}</span><span>+${sc.base}</span></div>
+      <div class="receipt-row"><span>Bus Clock Time Bonus (${formatClock(game.busLeftSec)} left)</span><span>+${sc.timeBonus}</span></div>
+      <div class="receipt-row"><span>Inngest Primitives (${game.unlockedBadges.size} × 100)</span><span>+${sc.badgePts}</span></div>
+      <div class="receipt-row"><span>Dad's Hunch &amp; Move Bonuses</span><span>+${sc.hunchPts + sc.bonuses}</span></div>
+      ${sc.penalties < 0 ? `<div class="receipt-row" style="color:var(--red)"><span>Shortcut / Wrinkle / Trap Costs</span><span>${sc.penalties}</span></div>` : ''}
+      <div class="receipt-row"><span>Streak Multiplier (${sc.mult.toFixed(2)}×) · TOTAL</span><span>${sc.total.toLocaleString()} PTS</span></div>
+    `;
+    $('endModal').classList.remove('hidden');
+  }
+
+  $('playAgainBtn').onclick = () => {
+    sfx.click();
+    confettiPieces = [];
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    if (game.phase === 'won') game.streak += 1;
+    else game.streak = 0;
+
+    $('hudStreak').textContent = `Day ${game.streak + 1}`;
+    const nextClock = Math.max(180, 300 - game.streak * 45);
+    $('startDayBadge').textContent = `DAY ${game.streak + 1} · THE BUS LEAVES IN ${formatClock(nextClock)} · ${(1 + Math.min(game.streak, 4) * 0.25).toFixed(2)}× MULT`;
+    $('startHuntBtn').textContent = `🚨 START DAY ${game.streak + 1} HUNT — BUS IN ${formatClock(nextClock)}`;
+    $('busClock').textContent = formatClock(nextClock);
+    $('busFill').style.width = '100%';
+    $('busFill').classList.remove('danger');
+    $('busClock').classList.remove('urgent');
+
+    game.phase = 'start';
+    game.caseId = null;
+    $('endModal').classList.add('hidden');
+    $('startModal').classList.remove('hidden');
+    syncMoveButtons();
+  };
+
+  $('closeOverlayBtn').onclick = () => {
+    $('endModal').classList.add('hidden');
+  };
+
+  /* =========================================================================
+     7. POLLING REAL /api/health & /api/state (DRIVES ALL ROOMS & TROPHIES)
+     ========================================================================= */
+  const PRIMITIVES_ORDER = [
+    'durable-steps', 'fail-fast', 'invoke', 'wait-for-event',
+    'sleep-cancel', 'concurrency', 'throttling', 'debounce',
+    'fan-out', 'priority', 'batching', 'agent-evals'
+  ];
+
+  function renderTrophies() {
+    $('trophyCounter').textContent = `${game.unlockedBadges.size} / 12 Unlocked`;
+    $('trophyGrid').innerHTML = PRIMITIVES_ORDER.map((id, idx) => {
+      const info = PRIMITIVE_INFO[id];
+      const lit = game.unlockedBadges.has(id);
+      return `<div class="trophy ${lit ? 'unlocked' : ''}" data-prim="${id}" title="${info.line}">
+        <span class="t-ico">${info.ico}</span>
+        <span class="t-lbl">${idx + 1}·${info.short}</span>
+      </div>`;
+    }).join('');
+
+    document.querySelectorAll('.trophy').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const id = el.dataset.prim;
+        const info = PRIMITIVE_INFO[id];
+        const lit = game.unlockedBadges.has(id);
+        $('trophyExplain').innerHTML = `${lit ? '<b>✓ UNLOCKED — </b>' : '<span style="color:var(--gold2)">🔒 Locked — </span>'}${info.line}`;
+      });
+    });
+  }
+
+  function renderRoomStrip() {
+    $('roomStrip').innerHTML = ROOM_LAYOUT.map(rm => {
+      const st = game.rooms[rm.id] || 'queued';
+      const orderIdx = game.roomOrder.indexOf(rm.id);
+      const ordBadge = orderIdx >= 0 ? `#${orderIdx + 1}` : '';
+      const isHunch = game.hunchRoom === rm.id;
+      return `<button type="button" class="room-tile ${st} ${isHunch ? 'hunch' : ''}" data-room="${rm.id}">
+        <div class="r-top"><span>${rm.icon} ${ordBadge}</span><span>${isHunch ? '🎯 HUNCH' : ''}</span></div>
+        <div class="r-name">${rm.short}</div>
+        <div class="r-state">${st === 'found' ? '★ SOCK FOUND!' : st}</div>
+      </button>`;
+    }).join('');
+
+    document.querySelectorAll('.room-tile').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rm = ROOM_LAYOUT.find(r => r.id === btn.dataset.room);
+        if (rm) walkDadTo(rm.x, rm.z + 0.1, rm.id, true);
+      });
+    });
+  }
+
+  function renderStrategyLab(scoreboard) {
+    if (!scoreboard || !scoreboard.length) {
+      $('strategyLabBody').innerHTML = 'Inngest <b>group.experiment</b> splits rescues 50/50 between <b>Laundry-First</b> and <b>Room-First</b>, then grades real outcomes via <b>create_defer</b>. Complete a rescue to populate live stats!';
+      return;
+    }
+    const byVar = {};
+    scoreboard.forEach(row => {
+      byVar[row.variant] = byVar[row.variant] || {};
+      byVar[row.variant][row.name] = row;
+    });
+    const variants = [
+      { key: 'laundryfirst', title: '🧺 Laundry-First Strategy' },
+      { key: 'roomfirst',    title: '🛏️ Room-First Strategy' }
+    ];
+    $('strategyLabBody').innerHTML = variants.map(v => {
+      const d = byVar[v.key] || {};
+      const found = d['sock-found'];
+      const qual = d['plan-quality'];
+      const winPct = found ? Math.round(Number(found.avg_value) * 100) : 0;
+      const runs = found ? found.n : (qual ? qual.n : 0);
+      const qVal = qual ? Number(qual.avg_value).toFixed(2) : '—';
+      return `<div class="strat-row">
+        <div class="strat-hdr"><span>${v.title}</span><span style="color:var(--green)">${found ? winPct + '% Rescue Rate' : 'Armed…'}</span></div>
+        <div class="strat-bar-bg"><div class="strat-bar-fill" style="width:${found ? Math.max(8, winPct) : 12}%"></div></div>
+        <div class="strat-meta"><span>Runs scored: <b>${runs}</b></span><span>Plan quality avg: <b>${qVal}</b></span></div>
+      </div>`;
+    }).join('');
+  }
+
+  async function pollState() {
+    try {
+      const h = await api('/api/health');
+      const ok = h.mode === 'cloud' ? true : Boolean(h.inngestReachable);
+      game.inngestOk = ok;
+      game.healthMode = h.mode;
+
+      $('healthLed').className = 'led ' + (ok ? 'ok' : 'err');
+      if (!ok) {
+        $('unreachableBanner').classList.add('visible');
+        $('bootHealthTxt').innerHTML = '<span style="color:var(--red);font-weight:700">⚠ Local Inngest Dev Server not detected on :8288</span>';
+        $('phaseText').textContent = 'Inngest Unreachable (No fake runs)';
+      } else {
+        $('unreachableBanner').classList.remove('visible');
+        $('bootHealthTxt').innerHTML = `<span style="color:var(--green);font-weight:700">● Connected (${h.mode === 'cloud' ? 'Inngest Cloud' : 'Inngest Dev Server'})</span>`;
+        if (game.phase === 'start') $('phaseText').textContent = 'Sunny Morning · Waiting to Start Hunt';
+      }
+
+      // Check side Trap Case if one is in flight!
+      if (game.trapCaseId && !game.trapResolved) {
+        const ts = await api(`/api/state?caseId=${game.trapCaseId}`);
+        const trapFailed = (ts.case && ts.case.status === 'rejected') ||
+          (ts.timeline || []).some(t => t.primitive === 'fail-fast');
+        if (trapFailed) {
+          game.trapResolved = true;
+          sfx.fail();
+          document.body.classList.remove('shaking');
+          void document.body.offsetWidth;
+          document.body.classList.add('shaking');
+          const failEvt = (ts.timeline || []).find(t => t.primitive === 'fail-fast');
+          const reason = failEvt ? failEvt.detail : 'Sock is already on the foot — 0 retries!';
+          showToast(`💥 <b>TRAP REJECTED (Fail-Fast · 0 Retries):</b> ${reason}`, true);
+          setBubble('💥 OUCH! Agency rejected my "check their foot" claim with ZERO retries!');
+          if (!game.unlockedBadges.has('fail-fast')) {
+            game.unlockedBadges.add('fail-fast');
+            renderTrophies();
+          }
+        }
+      }
+
+      // Poll main case state (or general scoreboard/sessionBadges)
+      const s = await api('/api/state' + (game.caseId ? `?caseId=${game.caseId}` : ''));
+
+      // Unlock any newly fired real primitives (active case + sessionBadges)
+      const incoming = new Set([...(s.badges || []), ...(s.sessionBadges || [])]);
+      let badgeChanged = false;
+      incoming.forEach(b => {
+        if (PRIMITIVE_INFO[b] && !game.unlockedBadges.has(b)) {
+          game.unlockedBadges.add(b);
+          badgeChanged = true;
+          sfx.badge();
+          showToast(`🏆 <b>Trophy Unlocked — ${PRIMITIVE_INFO[b].short}:</b> ${PRIMITIVE_INFO[b].line}`);
+          $('trophyExplain').innerHTML = `<b>✓ NEW UNLOCK — </b>${PRIMITIVE_INFO[b].line}`;
+          if (b === 'debounce' && game.debounceBonus === 0) {
+            game.debounceBonus = 120;
+            addFloat(game.dad.x, game.dad.z, '+120 DEBOUNCE CALM!', '#35d07f');
+          }
+        }
+      });
+      if (badgeChanged) renderTrophies();
+
+      renderStrategyLab(s.scoreboard || []);
+
+      if (s.case && game.caseId && s.case.caseId === game.caseId) {
+        const c = s.case;
+        game.caseData = c;
+        game.timeline = s.timeline || [];
+        game.roomOrder = (c.plan && c.plan.roomOrder) ? c.plan.roomOrder : [];
+
+        if (c.variant) {
+          $('activeVariantPill').textContent = `Active Plan: ${c.variant === 'laundryfirst' ? '🧺 Laundry-First' : '🛏️ Room-First'}`;
+        }
+
+        // Update rooms from real /api/state
+        const prevRooms = { ...game.rooms };
+        game.rooms = { ...game.rooms, ...(c.rooms || {}) };
+
+        // Check Dad physical on-scene assists & room transitions!
+        Object.keys(game.rooms).forEach(rid => {
+          const newSt = game.rooms[rid];
+          if (newSt !== prevRooms[rid] && (newSt === 'searching' || newSt === 'found')) {
+            if (game.dad.currentRoom === rid && !game.seenRoomAssists.has(rid + ':' + newSt)) {
+              game.seenRoomAssists.add(rid + ':' + newSt);
+              const pts = newSt === 'found' ? 150 : 50;
+              game.onSceneBonus += pts;
+              const rm = ROOM_LAYOUT.find(r => r.id === rid);
+              if (rm) addFloat(rm.x, rm.z, `+${pts} DAD ON SCENE!`, '#f2d57e');
+            }
+          }
+        });
+
+        // Detect dog-bed retry flavor moment from timeline/state
+        if (game.rooms['dog-bed'] === 'searching' && !game.dogRetrySeen &&
+            game.timeline.some(t => t.title.includes('Dog bed'))) {
+          game.dogRetrySeen = true;
+          setBubble('🐶 Barnaby rolled onto his tummy in the Dog Nook! Room retrying solo!');
+        }
+
+        // Update Phase HUD label
+        const phaseLabels = {
+          'intake': '🧱 Intake: Validating & Profiling Sock…',
+          'matching': '📞 Invoking Flaky Sock-Matcher (retrying 2s)…',
+          'awaiting-approval': '🚦 WAITING FOR DAD: Click "Give the Go-Ahead"!',
+          'searching': '🔎 Searching House! Rooms lighting up live…',
+          'found': `🧦 SOCK RECOVERED at ${c.foundLocation || 'House'}!`,
+          'cancelled': '🏳️ Search Cancelled',
+          'rejected': '💥 Case Rejected (Fail-Fast)',
+          'expired': '⌛ Approval Expired'
+        };
+        $('phaseText').textContent = phaseLabels[c.status] || `Case ${c.status}`;
+
+        if (c.status === 'awaiting-approval' && game.awaitingSinceMs === 0) {
+          game.awaitingSinceMs = performance.now();
+          setBubble('🚦 Matcher locked on at 93%! Hit "Give the Go-Ahead"!');
+        }
+
+        // Animate real batching collapse if batches arrived!
+        if ((s.batches || []).length !== game.batches.length) {
+          game.batches = s.batches || [];
+          const totalBatched = game.batches.reduce((acc, b) => acc + b.size, 0);
+          if (totalBatched > 0) {
+            $('mechanicViz').classList.add('active');
+            $('vizLabel').innerHTML = `<b>📦 Batching Collapsed ${totalBatched} Sightings → ${game.batches.length} DB Writes:</b>`;
+            $('vizPips').innerHTML = game.batches.map(b =>
+              `<span class="batch-pill">Write [${b.size} events]</span>`
+            ).join('');
+            if (totalBatched >= 20 && game.batchBonus === 0) {
+              game.batchBonus = 150;
+              addFloat(game.dad.x, game.dad.z, '+150 BATCH EFFICIENCY!', '#35d07f');
+            }
+          }
+        }
+
+        // Render Wiretap Timeline
+        if (game.timeline.length) {
+          $('wiretapList').innerHTML = game.timeline.slice().reverse().map(t =>
+            `<div class="wt-item">
+              <div class="wt-tag">${t.primitive}</div>
+              <div class="wt-title">${t.title}</div>
+              <div class="wt-detail">${t.detail}</div>
+            </div>`
+          ).join('');
+        }
+
+        renderRoomStrip();
+        syncMoveButtons();
+
+        // Update live HUD score while playing
+        if (game.phase === 'playing') {
+          $('hudScore').textContent = computeLiveScore(false).total.toLocaleString();
+        }
+
+        // Check real terminal win/lose outcomes!
+        if (game.phase === 'playing') {
+          if (c.status === 'found') {
+            setBubble(`🎉 FOUND IT in ${c.foundLocation}! Kids, grab your backpacks!`);
+            triggerEnding(
+              'won',
+              'Sock Rescued Before the Bus!',
+              `Recovered at ${c.foundLocation} with ${formatClock(game.busLeftSec)} left on the bus clock!`
+            );
+          } else if (c.status === 'cancelled' || c.status === 'expired') {
+            triggerEnding(
+              'lost',
+              c.status === 'expired' ? 'Approval Window Expired!' : 'Mismatched Walk of Shame!',
+              'The bus rolled away with one bare foot. Every workflow step closed cleanly.'
+            );
+          } else if (c.status === 'rejected') {
+            triggerEnding(
+              'lost',
+              'Agency Rejected Case (Fail-Fast)!',
+              'NonRetriableError + on_failure stopped that impossible claim with 0 retries.'
+            );
+          }
+        }
+      }
+    } catch (_) {
+      /* transient poll error — next tick retries */
+    }
+  }
+
+  /* =========================================================================
+     8. DAD MOVEMENT (ARROW KEYS / WASD + MOUSE CLICK RAYCAST)
+     ========================================================================= */
+  const keysDown = new Set();
+
+  window.addEventListener('keydown', e => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    const k = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) {
+      if (k.startsWith('arrow')) e.preventDefault();
+      keysDown.add(k);
+      // Manual keyboard input cancels click-to-walk target
+      game.dad.targetX = null;
+      game.dad.targetZ = null;
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    keysDown.delete(e.key.toLowerCase());
+  });
+
+  function detectRoomAt(x, z) {
+    for (const rm of ROOM_LAYOUT) {
+      if (Math.abs(x - rm.x) <= rm.w * 0.52 && Math.abs(z - rm.z) <= rm.d * 0.52) {
+        return rm;
+      }
+    }
+    return null;
+  }
+
+  let lastClueSentMs = 0;
+  function stakeHunch(roomId, sendClue = true) {
+    const rm = ROOM_LAYOUT.find(r => r.id === roomId);
+    if (!rm) return;
+    const changed = game.hunchRoom !== roomId;
+    game.hunchRoom = roomId;
+    $('hunchChip').style.display = 'inline-flex';
+    $('hunchName').textContent = rm.label;
+    renderRoomStrip();
+    if (changed) {
+      sfx.click();
+      setBubble(`🎯 Dad's Hunch staked on ${rm.label}! (+300 pts if sock is here)`, 2800);
+      if (sendClue && game.phase === 'playing' && game.caseId && performance.now() - lastClueSentMs > 2500) {
+        lastClueSentMs = performance.now();
+        api(`/api/cases/${game.caseId}/note`, {
+          method: 'POST',
+          body: JSON.stringify({ note: `Dad walked into ${rm.label} — hunch staked here!` })
+        }).catch(() => {});
+      }
+    }
+  }
+
+  function walkDadTo(tx, tz, roomId = null, isPlayerClick = true) {
+    const cx = Math.max(-1.95, Math.min(1.95, tx));
+    const cz = Math.max(-1.02, Math.min(1.12, tz));
+    game.dad.targetX = cx;
+    game.dad.targetZ = cz;
+    game.dad.ringX = cx;
+    game.dad.ringZ = cz;
+    game.dad.ringAlpha = 1.0;
+
+    const rm = roomId ? ROOM_LAYOUT.find(r => r.id === roomId) : detectRoomAt(cx, cz);
+    if (rm && isPlayerClick) stakeHunch(rm.id, true);
+    else if (isPlayerClick) sfx.step();
+  }
+
+  function updateDadMovement(dt, camYaw) {
+    const d = game.dad;
+    let vx = 0, vz = 0;
+
+    const up    = keysDown.has('arrowup')    || keysDown.has('w');
+    const down  = keysDown.has('arrowdown')  || keysDown.has('s');
+    const left  = keysDown.has('arrowleft')  || keysDown.has('a');
+    const right = keysDown.has('arrowright') || keysDown.has('d');
+
+    if (up || down || left || right) {
+      // Screen-relative isometric movement aligned with current camera yaw!
+      const inRight = (right ? 1 : 0) - (left ? 1 : 0);
+      const inFwd   = (down ? 1 : 0) - (up ? 1 : 0);
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      // Screen right vector in world XZ is (cy, sy); screen down-forward is (-sy, cy)
+      vx = inRight * cy - inFwd * sy;
+      vz = inRight * sy + inFwd * cy;
+      const len = Math.hypot(vx, vz) || 1;
+      vx /= len; vz /= len;
+    } else if (d.targetX !== null && d.targetZ !== null) {
+      const dx = d.targetX - d.x;
+      const dz = d.targetZ - d.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.05) {
+        d.x = d.targetX; d.z = d.targetZ;
+        d.targetX = null; d.targetZ = null;
+      } else {
+        vx = dx / dist;
+        vz = dz / dist;
+      }
+    }
+
+    const speed = 2.25;
+    if (vx !== 0 || vz !== 0) {
+      d.x = Math.max(-1.95, Math.min(1.95, d.x + vx * speed * dt));
+      d.z = Math.max(-1.02, Math.min(1.12, d.z + vz * speed * dt));
+      const targetAngle = Math.atan2(vx, vz);
+      // Smooth shortest-arc angle lerp (zero snapping!)
+      let diff = targetAngle - d.angle;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      d.angle += diff * Math.min(1, dt * 14);
+      d.walkCycle += dt * 13;
+      d.isMoving = true;
+
+      const rm = detectRoomAt(d.x, d.z);
+      if (rm && rm.id !== d.currentRoom) {
+        d.currentRoom = rm.id;
+        // Walking into a room with arrow keys also stakes Dad's Hunch there!
+        if (up || down || left || right) stakeHunch(rm.id, false);
+      }
+    } else {
+      d.isMoving = false;
+    }
+
+    if (d.ringAlpha > 0) d.ringAlpha = Math.max(0, d.ringAlpha - dt * 1.4);
+  }
+
+  /* =========================================================================
+     9. HARDWARE Z-BUFFERED WEBGL 3D ISOMETRIC SIMS ENGINE (ZERO GLITCHES!)
+     ========================================================================= */
+  const glCanvas = $('glCanvas');
+  const hudCanvas = $('hudCanvas');
+  const hudCtx = hudCanvas.getContext('2d');
+  const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, depth: true });
+
+  // Camera state with smooth damping so rotation/zoom never jumps
+  const cam = {
+    yaw: 0.64,       targetYaw: 0.64,
+    pitch: 0.60,     targetPitch: 0.60,
+    zoom: 1.0,       targetZoom: 1.0
+  };
+
+  $('camRotBtn').onclick = () => { cam.targetYaw += Math.PI * 0.5; sfx.click(); };
+  $('camZoomInBtn').onclick = () => { cam.targetZoom = Math.min(1.48, cam.targetZoom + 0.16); };
+  $('camZoomOutBtn').onclick = () => { cam.targetZoom = Math.max(0.68, cam.targetZoom - 0.16); };
+  $('camResetBtn').onclick = () => { cam.targetYaw = 0.64; cam.targetPitch = 0.60; cam.targetZoom = 1.0; sfx.click(); };
+
+  // Pointer orbit vs floor click-to-walk
+  let ptrDown = false, ptrMoved = false, ptrX = 0, ptrY = 0;
+  glCanvas.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.button !== 2) return;
+    ptrDown = true; ptrMoved = false;
+    ptrX = e.clientX; ptrY = e.clientY;
+    glCanvas.setPointerCapture(e.pointerId);
+  });
+  glCanvas.addEventListener('pointermove', e => {
+    if (!ptrDown) return;
+    const dx = e.clientX - ptrX;
+    const dy = e.clientY - ptrY;
+    if (Math.hypot(dx, dy) > 5) ptrMoved = true;
+    if (ptrMoved) {
+      cam.targetYaw += dx * 0.0075;
+      cam.targetPitch = Math.max(0.36, Math.min(1.02, cam.targetPitch + dy * 0.006));
+      ptrX = e.clientX; ptrY = e.clientY;
+    }
+  });
+  glCanvas.addEventListener('pointerup', e => {
+    if (!ptrDown) return;
+    ptrDown = false;
+    if (!ptrMoved) {
+      const rect = glCanvas.getBoundingClientRect();
+      const hit = screenToFloorXZ(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+      if (hit) walkDadTo(hit.x, hit.z, null, true);
+    }
+  });
+  glCanvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    cam.targetZoom = Math.max(0.68, Math.min(1.48, cam.targetZoom - e.deltaY * 0.001));
+  }, { passive: false });
+
+  // Orthographic-Isometric 3D Matrices & Exact Unprojection
+  function getOrthoParams(w, h) {
+    const aspect = w / Math.max(1, h);
+    const halfH = 2.45 / cam.zoom;
+    const halfW = halfH * aspect;
+    return { halfW, halfH };
+  }
+
+  function worldToView(x, y, z) {
+    // Center scene slightly forward so bus & rooms frame cleanly
+    const py = y - 0.18;
+    const pz = z - 0.18;
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const rx = x * cy - pz * sy;
+    const rz = x * sy + pz * cy;
+    const ry = py * cp - rz * sp;
+    const depth = py * sp + rz * cp;
+    return { vx: rx, vy: ry, vz: depth };
+  }
+
+  function projectToScreen(x, y, z, w, h) {
+    const { vx, vy, vz } = worldToView(x, y, z);
+    const { halfW, halfH } = getOrthoParams(w, h);
+    return {
+      sx: (vx / halfW * 0.5 + 0.5) * w,
+      sy: (0.5 - vy / halfH * 0.5) * h,
+      vz
+    };
+  }
+
+  function screenToFloorXZ(sx, sy, w, h) {
+    // Invert orthographic isometric projection onto horizontal floor plane y = 0.08
+    const { halfW, halfH } = getOrthoParams(w, h);
+    const vx = ((sx / w) - 0.5) * 2 * halfW;
+    const vy = (0.5 - (sy / h)) * 2 * halfH;
+    const py = 0.08 - 0.18;
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    if (Math.abs(sp) < 0.05) return null;
+    const rz = (py * cp - vy) / sp;
+    const rx = vx;
+    const cy = Math.cos(cam.yaw), syYaw = Math.sin(cam.yaw);
+    const wx = rx * cy + rz * syYaw;
+    const wz = -rx * syYaw + rz * cy + 0.18;
+    return { x: wx, z: wz };
+  }
+
+  // WebGL Shaders & Dynamic Immediate-Style Geometry Batcher
+  let glProg = null, triBuf = null, lineBuf = null;
+  let uLocs = {};
+
+  if (gl) {
+    const vsSrc = `
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      attribute vec3 aCol;
+      uniform float uYaw;
+      uniform float uPitch;
+      uniform vec2 uHalf;
+      varying vec3 vNorm;
+      varying vec3 vCol;
+      void main() {
+        vec3 p = aPos - vec3(0.0, 0.18, 0.18);
+        float cy = cos(uYaw), sy = sin(uYaw);
+        float cp = cos(uPitch), sp = sin(uPitch);
+        float rx = p.x * cy - p.z * sy;
+        float rz = p.x * sy + p.z * cy;
+        float ry = p.y * cp - rz * sp;
+        float dz = p.y * sp + rz * cp;
+        gl_Position = vec4(rx / uHalf.x, ry / uHalf.y, -dz / 12.0, 1.0);
+        vNorm = aNorm;
+        vCol = aCol;
+      }
+    `;
+    const fsSrc = `
+      precision mediump float;
+      varying vec3 vNorm;
+      varying vec3 vCol;
+      uniform float uIsLine;
+      void main() {
+        if (uIsLine > 0.5) {
+          gl_FragColor = vec4(vCol, 1.0);
+          return;
+        }
+        vec3 n = normalize(vNorm);
+        vec3 sunDir = normalize(vec3(-0.42, 0.84, 0.34));
+        vec3 fillDir = normalize(vec3(0.55, 0.35, -0.45));
+        float diff = max(dot(n, sunDir), 0.0);
+        float fill = max(dot(n, fillDir), 0.0);
+        float hemi = 0.52 + 0.22 * n.y;
+        vec3 lit = vCol * (hemi + diff * 0.44 + fill * 0.14);
+        gl_FragColor = vec4(min(lit, vec3(1.0)), 1.0);
+      }
+    `;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(glProg);
+    gl.useProgram(glProg);
+
+    uLocs = {
+      aPos: gl.getAttribLocation(glProg, 'aPos'),
+      aNorm: gl.getAttribLocation(glProg, 'aNorm'),
+      aCol: gl.getAttribLocation(glProg, 'aCol'),
+      uYaw: gl.getUniformLocation(glProg, 'uYaw'),
+      uPitch: gl.getUniformLocation(glProg, 'uPitch'),
+      uHalf: gl.getUniformLocation(glProg, 'uHalf'),
+      uIsLine: gl.getUniformLocation(glProg, 'uIsLine')
+    };
+    triBuf = gl.createBuffer();
+    lineBuf = gl.createBuffer();
+  }
+
+  // Fast pre-allocated float arrays for 60fps zero-GC geometry building
+  const MAX_FLOATS = 220000;
+  const triData = new Float32Array(MAX_FLOATS);
+  const lineData = new Float32Array(MAX_FLOATS);
+  let triCount = 0;
+  let lineCount = 0;
+
+  function pushTriVert(x, y, z, nx, ny, nz, r, g, b) {
+    const o = triCount * 9;
+    if (o + 9 >= MAX_FLOATS) return;
+    triData[o] = x; triData[o+1] = y; triData[o+2] = z;
+    triData[o+3] = nx; triData[o+4] = ny; triData[o+5] = nz;
+    triData[o+6] = r; triData[o+7] = g; triData[o+8] = b;
+    triCount++;
+  }
+
+  function pushLineSeg(x1, y1, z1, x2, y2, z2, r, g, b) {
+    const o = lineCount * 9;
+    if (o + 18 >= MAX_FLOATS) return;
+    lineData[o] = x1; lineData[o+1] = y1; lineData[o+2] = z1;
+    lineData[o+3] = 0; lineData[o+4] = 1; lineData[o+5] = 0;
+    lineData[o+6] = r; lineData[o+7] = g; lineData[o+8] = b;
+
+    lineData[o+9] = x2; lineData[o+10] = y2; lineData[o+11] = z2;
+    lineData[o+12] = 0; lineData[o+13] = 1; lineData[o+14] = 0;
+    lineData[o+15] = r; lineData[o+16] = g; lineData[o+17] = b;
+    lineCount += 2;
+  }
+
+  function addQuad(p0, p1, p2, p3, nx, ny, nz, col) {
+    const [r, g, b] = col;
+    pushTriVert(p0[0], p0[1], p0[2], nx, ny, nz, r, g, b);
+    pushTriVert(p1[0], p1[1], p1[2], nx, ny, nz, r, g, b);
+    pushTriVert(p2[0], p2[1], p2[2], nx, ny, nz, r, g, b);
+
+    pushTriVert(p0[0], p0[1], p0[2], nx, ny, nz, r, g, b);
+    pushTriVert(p2[0], p2[1], p2[2], nx, ny, nz, r, g, b);
+    pushTriVert(p3[0], p3[1], p3[2], nx, ny, nz, r, g, b);
+  }
+
+  // Axis-aligned or Y-rotated 3D Box with crisp cartoon edge outlines!
+  function addBox(cx, cy, cz, sx, sy, sz, col, edgeCol = [0.10, 0.09, 0.07], rotY = 0) {
+    const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    const xf = (lx, ly, lz) => [cx + lx * c + lz * s, cy + ly, cz - lx * s + lz * c];
+
+    const v0 = xf(-hx, -hy, -hz), v1 = xf( hx, -hy, -hz), v2 = xf( hx,  hy, -hz), v3 = xf(-hx,  hy, -hz);
+    const v4 = xf(-hx, -hy,  hz), v5 = xf( hx, -hy,  hz), v6 = xf( hx,  hy,  hz), v7 = xf(-hx,  hy,  hz);
+
+    const rn = (nx, nz) => [nx * c + nz * s, 0, -nx * s + nz * c];
+    const nFront = rn(0, 1), nBack = rn(0, -1), nRight = rn(1, 0), nLeft = rn(-1, 0);
+
+    addQuad(v3, v2, v6, v7, 0, 1, 0, col);                     // Top
+    addQuad(v0, v4, v5, v1, 0, -1, 0, col);                    // Bottom
+    addQuad(v4, v5, v6, v7, nFront[0], 0, nFront[2], col);     // Front
+    addQuad(v1, v0, v3, v2, nBack[0],  0, nBack[2],  col);     // Back
+    addQuad(v5, v1, v2, v6, nRight[0], 0, nRight[2], col);     // Right
+    addQuad(v0, v4, v7, v3, nLeft[0],  0, nLeft[2],  col);     // Left
+
+    if (edgeCol) {
+      const [er, eg, eb] = edgeCol;
+      const edges = [
+        [v3,v2],[v2,v6],[v6,v7],[v7,v3],
+        [v0,v1],[v1,v5],[v5,v4],[v4,v0],
+        [v0,v3],[v1,v2],[v5,v6],[v4,v7]
+      ];
+      for (let i = 0; i < edges.length; i++) {
+        const a = edges[i][0], b = edges[i][1];
+        pushLineSeg(a[0], a[1], a[2], b[0], b[1], b[2], er, eg, eb);
+      }
+    }
+  }
+
+  // Spinning 3D Sims Plumbob Octahedron!
+  function addPlumbob(cx, cy, cz, rad, hgt, col, spin) {
+    const top = [cx, cy + hgt, cz];
+    const bot = [cx, cy - hgt, cz];
+    const ring = [];
+    for (let i = 0; i < 4; i++) {
+      const a = spin + i * Math.PI * 0.5;
+      ring.push([cx + Math.cos(a) * rad, cy, cz + Math.sin(a) * rad]);
+    }
+    for (let i = 0; i < 4; i++) {
+      const pA = ring[i], pB = ring[(i + 1) % 4];
+      const nx = (pA[0] + pB[0]) * 0.5 - cx;
+      const nz = (pA[2] + pB[2]) * 0.5 - cz;
+      // Top facet
+      pushTriVert(top[0], top[1], top[2], nx, 0.5, nz, col[0], col[1], col[2]);
+      pushTriVert(pA[0], pA[1], pA[2], nx, 0.5, nz, col[0], col[1], col[2]);
+      pushTriVert(pB[0], pB[1], pB[2], nx, 0.5, nz, col[0], col[1], col[2]);
+      // Bottom facet
+      pushTriVert(bot[0], bot[1], bot[2], nx, -0.5, nz, col[0]*0.85, col[1]*0.85, col[2]*0.85);
+      pushTriVert(pB[0], pB[1], pB[2], nx, -0.5, nz, col[0]*0.85, col[1]*0.85, col[2]*0.85);
+      pushTriVert(pA[0], pA[1], pA[2], nx, -0.5, nz, col[0]*0.85, col[1]*0.85, col[2]*0.85);
+      // White sparkle edge
+      pushLineSeg(top[0], top[1], top[2], pA[0], pA[1], pA[2], 1, 1, 1);
+      pushLineSeg(bot[0], bot[1], bot[2], pA[0], pA[1], pA[2], 0.9, 0.95, 0.9);
+      pushLineSeg(pA[0], pA[1], pA[2], pB[0], pB[1], pB[2], 1, 1, 1);
+    }
+  }
+
+  // Cute Articulated Chibi Sims Character
+  function addChibiPerson(cx, baseY, cz, rotY, walkPhase, moving, shirtCol, hairCol, hasGoldTie, scale = 1.0) {
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    const off = (lx, ly, lz) => [cx + (lx * c + lz * s) * scale, baseY + ly * scale, cz + (-lx * s + lz * c) * scale];
+
+    const swing = moving ? Math.sin(walkPhase) * 0.055 : 0;
+    const bob = moving ? Math.abs(Math.sin(walkPhase)) * 0.035 : Math.sin(performance.now() * 0.003) * 0.01;
+
+    // Shoes & Dark Slacks Legs
+    const lLeg = off(-0.055, 0.08, swing);
+    const rLeg = off( 0.055, 0.08, -swing);
+    addBox(lLeg[0], lLeg[1], lLeg[2], 0.07*scale, 0.16*scale, 0.08*scale, [0.14, 0.14, 0.18], [0.06,0.06,0.08], rotY);
+    addBox(rLeg[0], rLeg[1], rLeg[2], 0.07*scale, 0.16*scale, 0.08*scale, [0.14, 0.14, 0.18], [0.06,0.06,0.08], rotY);
+
+    // Torso
+    const torso = off(0, 0.25 + bob, 0);
+    addBox(torso[0], torso[1], torso[2], 0.20*scale, 0.20*scale, 0.13*scale, shirtCol, [0.12,0.10,0.08], rotY);
+
+    if (hasGoldTie) {
+      const tie = off(0, 0.25 + bob, 0.072);
+      addBox(tie[0], tie[1], tie[2], 0.045*scale, 0.14*scale, 0.02*scale, [0.85, 0.68, 0.20], null, rotY);
+    }
+
+    // Swinging Arms
+    const lArm = off(-0.135, 0.25 + bob, -swing * 0.9);
+    const rArm = off( 0.135, 0.25 + bob,  swing * 0.9);
+    addBox(lArm[0], lArm[1], lArm[2], 0.055*scale, 0.16*scale, 0.06*scale, shirtCol, [0.12,0.10,0.08], rotY);
+    addBox(rArm[0], rArm[1], rArm[2], 0.055*scale, 0.16*scale, 0.06*scale, shirtCol, [0.12,0.10,0.08], rotY);
+
+    // Cute Chibi Head + Eyes + Hair
+    const head = off(0, 0.46 + bob, 0);
+    addBox(head[0], head[1], head[2], 0.22*scale, 0.21*scale, 0.20*scale, [0.96, 0.88, 0.75], [0.15,0.12,0.09], rotY);
+
+    const hairTop = off(0, 0.575 + bob, -0.01);
+    addBox(hairTop[0], hairTop[1], hairTop[2], 0.235*scale, 0.065*scale, 0.215*scale, hairCol, [0.08,0.06,0.05], rotY);
+    const hairBack = off(0, 0.48 + bob, -0.085);
+    addBox(hairBack[0], hairBack[1], hairBack[2], 0.225*scale, 0.17*scale, 0.05*scale, hairCol, null, rotY);
+
+    const eyeL = off(-0.05, 0.46 + bob, 0.103);
+    const eyeR = off( 0.05, 0.46 + bob, 0.103);
+    addBox(eyeL[0], eyeL[1], eyeL[2], 0.028*scale, 0.036*scale, 0.015*scale, [0.10, 0.10, 0.12], null, rotY);
+    addBox(eyeR[0], eyeR[1], eyeR[2], 0.028*scale, 0.036*scale, 0.015*scale, [0.10, 0.10, 0.12], null, rotY);
+  }
+
+  /* =========================================================================
+     10. SCENE BUILDER: DISTINCT FLOORING, FURNITURE, PUPPY, SOCK & SCHOOL BUS
+     ========================================================================= */
+  const C_IVORY      = [0.96, 0.94, 0.88];
+  const C_CREAM      = [0.91, 0.87, 0.79];
+  const C_GOLD       = [0.85, 0.69, 0.24];
+  const C_GOLD_LIGHT = [0.96, 0.85, 0.50];
+  const C_OAK_A      = [0.80, 0.63, 0.34];
+  const C_OAK_B      = [0.73, 0.56, 0.28];
+  const C_WALNUT_A   = [0.60, 0.45, 0.23];
+  const C_WALNUT_B   = [0.53, 0.39, 0.19];
+  const C_CHARCOAL   = [0.15, 0.15, 0.19];
+  const C_SLATE      = [0.21, 0.21, 0.26];
+  const C_GREEN      = [0.21, 0.82, 0.50];
+  const C_RED        = [0.98, 0.40, 0.35];
+
+  function build3DScene(t) {
+    triCount = 0;
+    lineCount = 0;
+
+    // 1. Sims Lot Base Platform & Front Lawn / Hedges (well below room floors y=0.04 so zero z-fighting!)
+    addBox(0, -0.14, 0.18, 4.55, 0.18, 3.35, [0.13, 0.13, 0.16], [0.35, 0.29, 0.14]);
+    // Front stone walkway from Entryway to Bus Stop
+    addBox(0.0, -0.035, 1.11, 0.66, 0.04, 0.34, C_CREAM);
+    // Lush Emerald Green Front Yard Hedges
+    addBox(-1.45, 0.07, 1.08, 1.10, 0.20, 0.24, C_GREEN);
+    addBox( 0.72, 0.07, 1.08, 0.55, 0.20, 0.24, C_GREEN);
+
+    // 2. Front Asphalt Street + Dashed Center Line + Bus Stop Sign
+    addBox(0, -0.035, 1.56, 4.55, 0.04, 0.56, [0.10, 0.10, 0.13], [0.25, 0.25, 0.30]);
+    for (let sx = -1.8; sx <= 1.8; sx += 0.6) {
+      addBox(sx, -0.01, 1.56, 0.26, 0.01, 0.04, C_GOLD);
+    }
+    // Bus Stop Post & Gold Sign on right curb
+    addBox(1.88, 0.25, 1.24, 0.04, 0.50, 0.04, C_CHARCOAL);
+    addBox(1.88, 0.52, 1.24, 0.18, 0.14, 0.04, C_GOLD);
+
+    // 3. DISTINCT 3D SCHOOL BUS (drives smoothly along street as 5:00 clock ticks down!)
+    const progress = 1 - Math.max(0, Math.min(1, game.busLeftSec / Math.max(1, game.busTotalSec)));
+    const busX = -1.25 + progress * 2.55;
+    const rumble = Math.sin(t * 20) * 0.006;
+    const bz = 1.56;
+    // Main cabin body + front engine nose
+    addBox(busX, 0.23 + rumble, bz, 0.96, 0.34, 0.38, [0.90, 0.71, 0.22]);
+    addBox(busX + 0.57, 0.16 + rumble, bz, 0.22, 0.20, 0.35, [0.84, 0.64, 0.18]);
+    // Slightly raised white/gold roof cap
+    addBox(busX - 0.02, 0.415 + rumble, bz, 0.88, 0.04, 0.34, C_IVORY);
+    // Dark side rub-rails
+    addBox(busX, 0.16 + rumble, bz + 0.195, 0.94, 0.035, 0.01, C_CHARCOAL, null);
+    addBox(busX, 0.16 + rumble, bz - 0.195, 0.94, 0.035, 0.01, C_CHARCOAL, null);
+    // Windshield & 4 distinct passenger windows per side
+    addBox(busX + 0.475, 0.29 + rumble, bz, 0.03, 0.13, 0.32, [0.14, 0.17, 0.22]);
+    for (let wi = 0; wi < 4; wi++) {
+      const wx = busX - 0.33 + wi * 0.22;
+      addBox(wx, 0.29 + rumble, bz, 0.15, 0.11, 0.39, [0.14, 0.17, 0.22]);
+    }
+    // Headlights & Tail-lights
+    addBox(busX + 0.685, 0.15 + rumble, bz + 0.12, 0.02, 0.05, 0.06, [1.0, 0.96, 0.75], null);
+    addBox(busX + 0.685, 0.15 + rumble, bz - 0.12, 0.02, 0.05, 0.06, [1.0, 0.96, 0.75], null);
+    addBox(busX - 0.485, 0.17 + rumble, bz + 0.13, 0.02, 0.05, 0.06, C_RED, null);
+    addBox(busX - 0.485, 0.17 + rumble, bz - 0.13, 0.02, 0.05, 0.06, C_RED, null);
+    // 4 Distinct Wheels with Ivory Hubcaps
+    const wheelOffsets = [[-0.30, 0.19], [-0.30, -0.19], [0.42, 0.19], [0.42, -0.19]];
+    wheelOffsets.forEach(([ox, oz]) => {
+      addBox(busX + ox, 0.07, bz + oz, 0.15, 0.15, 0.06, [0.09, 0.09, 0.11]);
+      addBox(busX + ox, 0.07, bz + oz * 1.08, 0.07, 0.07, 0.05, C_IVORY, null);
+    });
+    // Cute white exhaust puff behind bus
+    const puff = (t * 1.8) % 1;
+    const puffSz = 0.09 * (1 - puff * 0.6);
+    addBox(busX - 0.56 - puff * 0.25, 0.10 + puff * 0.14, bz - 0.10, puffSz, puffSz, puffSz, C_IVORY, null);
+
+    // 4. SMART SIMS CUTAWAY EXTERIOR WALLS (auto-lower if camera rotates behind them so view is never blocked!)
+    const viewDirX = Math.sin(cam.yaw);
+    const viewDirZ = Math.cos(cam.yaw);
+    const backWallH  = viewDirZ > -0.15 ? 0.88 : 0.16;
+    const frontWallH = viewDirZ < -0.35 ? 0.82 : 0.0;
+    const leftWallH  = viewDirX > -0.15 ? 0.88 : 0.16;
+    const rightWallH = viewDirX < -0.15 ? 0.88 : 0.16;
+
+    if (backWallH > 0.1) {
+      addBox(0, backWallH * 0.5, -1.10, 4.08, backWallH, 0.09, C_IVORY);
+      if (backWallH > 0.6) {
+        // Gold top crown trim + 3 sunny morning windows
+        addBox(0, backWallH + 0.02, -1.10, 4.10, 0.04, 0.11, C_GOLD);
+        [-1.35, 0.0, 1.35].forEach(wx => {
+          addBox(wx, 0.52, -1.045, 0.48, 0.36, 0.03, C_GOLD_LIGHT, [0.55, 0.42, 0.15]);
+        });
+      }
+    }
+    if (leftWallH > 0.1) {
+      addBox(-2.02, leftWallH * 0.5, -0.06, 0.09, leftWallH, 2.08, C_CREAM);
+      if (leftWallH > 0.6) addBox(-2.02, leftWallH + 0.02, -0.06, 0.11, 0.04, 2.10, C_GOLD);
+    }
+    if (rightWallH > 0.1) {
+      addBox(2.02, rightWallH * 0.5, -0.06, 0.09, rightWallH, 2.08, C_CREAM);
+      if (rightWallH > 0.6) addBox(2.02, rightWallH + 0.02, -0.06, 0.11, 0.04, 2.10, C_GOLD);
+    }
+    if (frontWallH > 0.1) {
+      addBox(-1.0, frontWallH * 0.5, 0.96, 2.0, frontWallH, 0.08, C_IVORY);
+    }
+
+    // Low interior room divider walls with wide open doorways so rooms look crisp & distinct
+    [-0.68, 0.68].forEach(wx => {
+      addBox(wx, 0.17, -0.74, 0.07, 0.34, 0.64, C_IVORY);
+      addBox(wx, 0.17,  0.62, 0.07, 0.34, 0.64, C_IVORY);
+    });
+    [-1.55, -0.25, 0.95].forEach(wx => {
+      addBox(wx, 0.16, -0.06, 0.72, 0.32, 0.07, C_IVORY);
+    });
+
+    // 5. DISTINCT ROOM FLOORING + STATE HIGHLIGHTS (searching gold pulse / found green glow!)
+    ROOM_LAYOUT.forEach((rm, idx) => {
+      const st = game.rooms[rm.id] || 'queued';
+      const isHunch = game.hunchRoom === rm.id;
+
+      // Glowing border pad if searching, found, or hunch
+      if (st === 'searching') {
+        const pulse = 0.85 + Math.sin(t * 9 + idx) * 0.15;
+        addBox(rm.x, 0.015, rm.z, rm.w + 0.05, 0.03, rm.d + 0.05, [0.95 * pulse, 0.78 * pulse, 0.25]);
+      } else if (st === 'found') {
+        addBox(rm.x, 0.018, rm.z, rm.w + 0.06, 0.036, rm.d + 0.06, C_GREEN);
+      } else if (isHunch) {
+        addBox(rm.x, 0.012, rm.z, rm.w + 0.03, 0.024, rm.d + 0.03, C_GOLD);
+      }
+
+      // Distinct per-room patterned floor tiles/planks at y = 0.035 (thickness 0.05 -> top at y = 0.06)
+      if (rm.id === 'laundry') {
+        // Crisp 4x3 Ivory & Slate Checkerboard Laundry Tiles!
+        const cols = 4, rows = 3;
+        const tw = rm.w / cols, td = rm.d / rows;
+        for (let ix = 0; ix < cols; ix++) {
+          for (let iz = 0; iz < rows; iz++) {
+            const tileCol = st === 'found' ? ((ix + iz) % 2 ? C_GREEN : [0.55, 0.94, 0.72])
+              : ((ix + iz) % 2 === 0 ? C_IVORY : [0.27, 0.27, 0.32]);
+            addBox(
+              rm.x - rm.w*0.5 + tw*(ix + 0.5), 0.035, rm.z - rm.d*0.5 + td*(iz + 0.5),
+              tw - 0.01, 0.05, td - 0.01, tileCol, [0.18, 0.18, 0.22]
+            );
+          }
+        }
+      } else if (rm.id === 'bedroom' || rm.id === 'under-bed') {
+        // Distinct Wood Plank Strips (Honey Oak in Bedroom, Deeper Walnut in Under-Bed)
+        const strips = 5;
+        const sd = rm.d / strips;
+        const colA = rm.id === 'bedroom' ? C_OAK_A : C_WALNUT_A;
+        const colB = rm.id === 'bedroom' ? C_OAK_B : C_WALNUT_B;
+        for (let iz = 0; iz < strips; iz++) {
+          const c = st === 'found' ? C_GREEN : (iz % 2 === 0 ? colA : colB);
+          addBox(rm.x, 0.035, rm.z - rm.d*0.5 + sd*(iz + 0.5), rm.w, 0.05, sd - 0.008, c);
+        }
+      } else if (rm.id === 'dog-bed') {
+        // Warm Golden-Tan Floor + Cozy Cream Area Rug
+        addBox(rm.x, 0.035, rm.z, rm.w, 0.05, rm.d, st === 'found' ? C_GREEN : [0.77, 0.61, 0.33]);
+        addBox(rm.x, 0.065, rm.z + 0.02, 0.86, 0.018, 0.68, C_CREAM);
+      } else if (rm.id === 'backpack') {
+        // Entryway Warm Ivory Tiles + Welcome Mat
+        const cols = 3, rows = 2;
+        const tw = rm.w / cols, td = rm.d / rows;
+        for (let ix = 0; ix < cols; ix++) {
+          for (let iz = 0; iz < rows; iz++) {
+            addBox(
+              rm.x - rm.w*0.5 + tw*(ix + 0.5), 0.035, rm.z - rm.d*0.5 + td*(iz + 0.5),
+              tw - 0.01, 0.05, td - 0.01, st === 'found' ? C_GREEN : C_CREAM
+            );
+          }
+        }
+        addBox(rm.x, 0.066, rm.z + 0.28, 0.48, 0.016, 0.24, C_GOLD);
+      } else if (rm.id === 'car') {
+        // Carport Dark Asphalt Pad + Crisp White Parking Lines
+        addBox(rm.x, 0.035, rm.z, rm.w, 0.05, rm.d, st === 'found' ? C_GREEN : C_SLATE);
+        addBox(rm.x - 0.46, 0.062, rm.z, 0.04, 0.008, 0.78, C_IVORY, null);
+        addBox(rm.x + 0.46, 0.062, rm.z, 0.04, 0.008, 0.78, C_IVORY, null);
+      }
+    });
+
+    // 6. DISTINCTIVE 3D FURNITURE IN EVERY ROOM (base sits cleanly at y = 0.06+)
+    const jiggle = id => (game.rooms[id] === 'searching' ? Math.sin(t * 22) * 0.02 : 0);
+
+    // --- ROOM 1: LAUNDRY (Front-Load Washer + Gold Dryer + Basket) ---
+    const lj = jiggle('laundry');
+    const dryerSpin = (game.timeline.some(e => e.title.includes('Sleeping until the dryer')) &&
+      !game.timeline.some(e => e.title.includes('Awake: dryer'))) ? Math.sin(t * 32) * 0.015 : 0;
+    // White Washer (left)
+    addBox(-1.60 + lj, 0.26, -0.82, 0.38, 0.40, 0.34, C_IVORY);
+    addBox(-1.60 + lj, 0.41, -0.645, 0.34, 0.06, 0.02, C_CHARCOAL, null); // control panel
+    addBox(-1.60 + lj, 0.23, -0.642, 0.20, 0.20, 0.03, [0.16, 0.20, 0.25]); // round-ish glass door
+    // Gold Dryer (right)
+    addBox(-1.14 + lj + dryerSpin, 0.26, -0.82, 0.38, 0.40, 0.34, C_GOLD);
+    addBox(-1.14 + lj + dryerSpin, 0.41, -0.645, 0.34, 0.06, 0.02, C_CHARCOAL, null);
+    addBox(-1.14 + lj + dryerSpin, 0.23, -0.642, 0.20, 0.20, 0.03, [0.22, 0.18, 0.10]);
+    // Laundry Hamper Basket
+    addBox(-1.72, 0.15, -0.34, 0.24, 0.18, 0.22, C_GOLD_LIGHT);
+
+    // --- ROOM 2: BEDROOM (Distinct Bed with Headboard, Mattress, Pillow, Duvet + Nightstand) ---
+    const bj = jiggle('bedroom');
+    // Cream plush bedroom rug under bed
+    addBox(0.02, 0.066, -0.56, 0.92, 0.014, 0.66, C_IVORY);
+    // Wooden Headboard & Bed Frame
+    addBox(0.04 + bj, 0.28, -0.92, 0.62, 0.42, 0.07, [0.46, 0.33, 0.16]);
+    addBox(0.04 + bj, 0.14, -0.60, 0.60, 0.12, 0.62, [0.46, 0.33, 0.16]);
+    // Crisp White Mattress + Gold Duvet Blanket + Fluffy Pillow
+    addBox(0.04 + bj, 0.23, -0.60, 0.56, 0.09, 0.58, C_IVORY);
+    addBox(0.04 + bj, 0.245, -0.49, 0.57, 0.08, 0.37, C_GOLD);
+    addBox(0.04 + bj, 0.295, -0.80, 0.38, 0.06, 0.15, [1.0, 0.99, 0.96]);
+    // Nightstand + Warm Lamp
+    addBox(-0.42, 0.16, -0.86, 0.20, 0.20, 0.20, [0.46, 0.33, 0.16]);
+    addBox(-0.42, 0.31, -0.86, 0.12, 0.12, 0.12, C_GOLD_LIGHT);
+
+    // --- ROOM 3: UNDER THE BED (Elevated Loft/Bunk Frame with clearly visible space underneath!) ---
+    const uj = jiggle('under-bed');
+    // 4 Tall Sturdy Corner Posts lifting mattress to y=0.38 so gap beneath is unmistakable!
+    [[-0.30, -0.24], [0.30, -0.24], [-0.30, 0.24], [0.30, 0.24]].forEach(([px, pz]) => {
+      addBox(1.35 + px + uj, 0.27, -0.62 + pz, 0.065, 0.42, 0.065, [0.38, 0.27, 0.13]);
+    });
+    // Raised Bunk Mattress & Ivory Quilt
+    addBox(1.35 + uj, 0.39, -0.62, 0.66, 0.10, 0.54, C_IVORY);
+    addBox(1.35 + uj, 0.41, -0.56, 0.64, 0.08, 0.38, C_CREAM);
+    addBox(1.35 + uj, 0.46, -0.80, 0.36, 0.05, 0.13, [1, 1, 1]);
+    // Cute toy blocks & glowing search bar *underneath* the bed!
+    addBox(1.22, 0.10, -0.58, 0.08, 0.08, 0.08, C_GOLD);
+    addBox(1.46, 0.10, -0.64, 0.09, 0.07, 0.09, C_IVORY);
+    if (game.rooms['under-bed'] === 'searching') {
+      addBox(1.35 + Math.sin(t * 7) * 0.16, 0.09, -0.56, 0.26, 0.04, 0.34, C_GOLD_LIGHT, null);
+    }
+
+    // --- ROOM 4: DOG BED + BARNABY THE GOLDEN PUPPY! ---
+    const dj = jiggle('dog-bed');
+    const dx = -1.38 + dj, dz = 0.42;
+    // Bolstered Dog Bed (soft cream mattress + 4 raised golden bolsters)
+    addBox(dx, 0.10, dz, 0.56, 0.06, 0.44, C_IVORY);
+    addBox(dx, 0.14, dz - 0.20, 0.58, 0.11, 0.07, C_GOLD);
+    addBox(dx, 0.14, dz + 0.20, 0.58, 0.11, 0.07, C_GOLD);
+    addBox(dx - 0.26, 0.14, dz, 0.07, 0.11, 0.40, C_GOLD);
+    addBox(dx + 0.26, 0.14, dz, 0.07, 0.11, 0.40, C_GOLD);
+    // Barnaby the Cute Golden Puppy!
+    const dogRoll = game.rooms['dog-bed'] === 'searching' ? Math.sin(t * 8) * 0.35 : 0;
+    const wag = Math.sin(t * 12) * 0.045;
+    addBox(dx - 0.03, 0.18, dz, 0.25, 0.13, 0.16, [0.87, 0.65, 0.28], [0.15,0.11,0.06], dogRoll); // body
+    addBox(dx + 0.12, 0.25, dz + 0.02, 0.15, 0.14, 0.15, [0.92, 0.71, 0.34]); // head
+    addBox(dx + 0.19, 0.23, dz + 0.04, 0.06, 0.06, 0.07, C_CHARCOAL); // cute snout
+    addBox(dx + 0.11, 0.24, dz + 0.11, 0.06, 0.10, 0.03, [0.35, 0.24, 0.12]); // floppy ear R
+    addBox(dx + 0.11, 0.24, dz - 0.07, 0.06, 0.10, 0.03, [0.35, 0.24, 0.12]); // floppy ear L
+    addBox(dx - 0.19, 0.22, dz + wag, 0.09, 0.06, 0.05, [0.78, 0.56, 0.22]); // wagging tail!
+    // Dog food bowl
+    addBox(-0.94, 0.09, 0.22, 0.12, 0.06, 0.12, C_GOLD_LIGHT);
+
+    // --- ROOM 5: BACKPACK / ENTRYWAY (Bench + Chunky School Backpack + Potted Green Plant) ---
+    const pj = jiggle('backpack');
+    // Wooden Entry Bench
+    addBox(0.14, 0.13, 0.22, 0.52, 0.14, 0.24, [0.46, 0.33, 0.16]);
+    // Distinct Chunky School Backpack sitting upright on bench!
+    addBox(0.16 + pj, 0.32, 0.22, 0.24, 0.26, 0.17, C_GOLD);
+    addBox(0.16 + pj, 0.27, 0.31, 0.18, 0.13, 0.06, C_IVORY); // front zipper pocket
+    addBox(0.10 + pj, 0.32, 0.13, 0.04, 0.22, 0.03, C_CHARCOAL); // strap L
+    addBox(0.22 + pj, 0.32, 0.13, 0.04, 0.22, 0.03, C_CHARCOAL); // strap R
+    // Lush Potted Monstera Plant in White Ceramic Pot
+    addBox(-0.36, 0.14, 0.16, 0.17, 0.16, 0.17, C_IVORY);
+    addBox(-0.36, 0.29, 0.16, 0.25, 0.20, 0.25, C_GREEN);
+    addBox(-0.36, 0.41, 0.16, 0.15, 0.12, 0.15, [0.30, 0.90, 0.58]);
+
+    // --- ROOM 6: CARPORT (Distinct Family Car with Cabin, Tinted Windows, Wheels & Headlights) ---
+    const cj = jiggle('car');
+    const cxCar = 1.36 + cj, czCar = 0.46;
+    // Lower white chassis
+    addBox(cxCar, 0.18, czCar, 0.56, 0.16, 0.78, C_IVORY);
+    // Gold Cabin Roof & Dark Window Band
+    addBox(cxCar, 0.31, czCar - 0.04, 0.48, 0.14, 0.48, C_CHARCOAL);
+    addBox(cxCar, 0.39, czCar - 0.04, 0.46, 0.03, 0.46, C_GOLD);
+    // 4 Car Wheels
+    [[-0.28, -0.24], [0.28, -0.24], [-0.28, 0.24], [0.28, 0.24]].forEach(([wx, wz]) => {
+      addBox(cxCar + wx, 0.10, czCar + wz, 0.06, 0.13, 0.14, [0.08, 0.08, 0.10]);
+    });
+    // Gold Headlights facing driveway front
+    addBox(cxCar - 0.18, 0.18, czCar + 0.395, 0.10, 0.05, 0.02, C_GOLD_LIGHT, null);
+    addBox(cxCar + 0.18, 0.18, czCar + 0.395, 0.10, 0.05, 0.02, C_GOLD_LIGHT, null);
+
+    // 7. CLICK-TO-WALK GOLD FLOOR TARGET RING
+    if (game.dad.ringAlpha > 0.02) {
+      const rSz = 0.16 + (1 - game.dad.ringAlpha) * 0.22;
+      addBox(game.dad.ringX, 0.068, game.dad.ringZ, rSz, 0.012, rSz, C_GOLD_LIGHT, null, t * 2);
+    }
+
+    // 8. CHARACTERS: AGENT DAD (WITH SPINNING SIMS PLUMBOB), SELECTED KID, & RUNAWAY SOCK!
+    addChibiPerson(
+      game.dad.x, 0.06, game.dad.z,
+      game.dad.angle, game.dad.walkCycle, game.dad.isMoving,
+      C_IVORY, [0.16, 0.13, 0.10], true, 1.0
+    );
+
+    const plumbCol = game.phase === 'won' ? C_GREEN
+      : (game.phase === 'lost' || document.body.classList.contains('shaking')) ? C_RED
+      : C_GOLD_LIGHT;
+    addPlumbob(
+      game.dad.x,
+      0.86 + Math.sin(t * 4.2) * 0.04,
+      game.dad.z,
+      0.085, 0.14, plumbCol, t * 2.6
+    );
+
+    // Selected Kid hopping impatiently on the front walkway near the bus!
+    const ks = KID_STYLES[game.kidId] || KID_STYLES.maya;
+    addChibiPerson(
+      0.28, 0.00 + Math.abs(Math.sin(t * 6.2)) * 0.06, 1.08,
+      Math.sin(t * 2) * 0.3, t * 8, true,
+      ks.shirt, ks.hair, false, 0.80
+    );
+
+    // Cute Runaway Sock Mascot (hops inside active searching rooms, or celebrates in found room!)
+    const foundRid = Object.keys(game.rooms).find(k => game.rooms[k] === 'found');
+    const searchingRids = Object.keys(game.rooms).filter(k => game.rooms[k] === 'searching');
+    let sockRm = null;
+    if (foundRid) {
+      sockRm = ROOM_LAYOUT.find(r => r.id === foundRid);
+    } else if (searchingRids.length) {
+      const pick = searchingRids[Math.floor(t * 1.4) % searchingRids.length];
+      sockRm = ROOM_LAYOUT.find(r => r.id === pick);
+    }
+    if (sockRm) {
+      const hop = Math.abs(Math.sin(t * 7.5)) * (foundRid ? 0.34 : 0.22);
+      const sx = sockRm.x + 0.18, sy = 0.28 + hop, sz = sockRm.z + 0.12;
+      const rot = foundRid ? t * 4 : Math.sin(t * 5) * 0.4;
+      // Sock Ankle Shaft + Green Cuff + Gold Toe Foot
+      addBox(sx, sy + 0.08, sz, 0.11, 0.20, 0.10, C_IVORY, [0.1,0.1,0.1], rot);
+      addBox(sx, sy + 0.16, sz, 0.12, 0.045, 0.11, C_GREEN, null, rot);
+      addBox(sx + Math.cos(rot)*0.06, sy - 0.01, sz - Math.sin(rot)*0.06, 0.19, 0.09, 0.10, C_GOLD, [0.1,0.1,0.1], rot);
+    }
+  }
+
+  /* =========================================================================
+     11. RENDER LOOP (WEBGL + CRISP 2D OVERLAY LABELS & BUBBLES + BUS CLOCK)
+     ========================================================================= */
+  function resizeCanvases() {
+    const rect = $('viewportWrap').getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.max(1, Math.floor(rect.width * dpr));
+    const ph = Math.max(1, Math.floor(rect.height * dpr));
+    if (glCanvas.width !== pw || glCanvas.height !== ph) {
+      glCanvas.width = pw; glCanvas.height = ph;
+      hudCanvas.width = pw; hudCanvas.height = ph;
+    }
+    hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(resizeCanvases).observe($('viewportWrap'));
+  resizeCanvases();
+
+  function renderWebGL(w, h) {
+    if (!gl || !glProg) return;
+    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    gl.clearColor(0.055, 0.052, 0.068, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+
+    const { halfW, halfH } = getOrthoParams(w, h);
+    gl.useProgram(glProg);
+    gl.uniform1f(uLocs.uYaw, cam.yaw);
+    gl.uniform1f(uLocs.uPitch, cam.pitch);
+    gl.uniform2f(uLocs.uHalf, halfW, halfH);
+
+    const stride = 9 * 4;
+    // Pass 1: Hardware depth-buffered shaded triangles (with polygonOffset so toon outlines never z-fight!)
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1.4, 1.4);
+    gl.uniform1f(uLocs.uIsLine, 0.0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, triData.subarray(0, triCount * 9), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(uLocs.aPos);
+    gl.vertexAttribPointer(uLocs.aPos, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(uLocs.aNorm);
+    gl.vertexAttribPointer(uLocs.aNorm, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(uLocs.aCol);
+    gl.vertexAttribPointer(uLocs.aCol, 3, gl.FLOAT, false, stride, 24);
+    gl.drawArrays(gl.TRIANGLES, 0, triCount);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    // Pass 2: Crisp dark cartoon edges
+    if (lineCount > 0) {
+      gl.uniform1f(uLocs.uIsLine, 1.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, lineData.subarray(0, lineCount * 9), gl.DYNAMIC_DRAW);
+      gl.vertexAttribPointer(uLocs.aPos, 3, gl.FLOAT, false, stride, 0);
+      gl.vertexAttribPointer(uLocs.aNorm, 3, gl.FLOAT, false, stride, 12);
+      gl.vertexAttribPointer(uLocs.aCol, 3, gl.FLOAT, false, stride, 24);
+      gl.drawArrays(gl.LINES, 0, lineCount);
+    }
+  }
+
+  function render2DOverlay(w, h, dt) {
+    hudCtx.clearRect(0, 0, w, h);
+
+    // 1. Crisp Floating Room Labels anchored to 3D room centers
+    ROOM_LAYOUT.forEach(rm => {
+      const st = game.rooms[rm.id] || 'queued';
+      const isHunch = game.hunchRoom === rm.id;
+      const ordIdx = game.roomOrder.indexOf(rm.id);
+      const p = projectToScreen(rm.x, 0.56, rm.z, w, h);
+
+      let tag = `${rm.icon} ${rm.short}`;
+      if (ordIdx >= 0 && st === 'queued') tag = `#${ordIdx + 1} ${rm.short}`;
+      if (st === 'searching') tag = `🔎 ${rm.short}…`;
+      if (st === 'found') tag = `★ ${rm.short} FOUND!`;
+      if (isHunch && st !== 'found') tag = `🎯 ${tag}`;
+
+      hudCtx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      const tw = hudCtx.measureText(tag).width + 14;
+      const tx = p.sx - tw * 0.5;
+      const ty = p.sy - 10;
+
+      hudCtx.fillStyle = st === 'found' ? 'rgba(14, 58, 35, 0.94)'
+        : st === 'searching' ? 'rgba(58, 44, 10, 0.94)'
+        : 'rgba(15, 15, 20, 0.80)';
+      hudCtx.strokeStyle = st === 'found' ? '#35d07f'
+        : (st === 'searching' || isHunch) ? '#f2d57e'
+        : 'rgba(255, 255, 255, 0.20)';
+      hudCtx.lineWidth = (st === 'searching' || st === 'found' || isHunch) ? 1.6 : 1.0;
+
+      hudCtx.beginPath();
+      hudCtx.roundRect(tx, ty, tw, 21, 999);
+      hudCtx.fill();
+      hudCtx.stroke();
+
+      hudCtx.fillStyle = st === 'found' ? '#5ef0a2' : st === 'clear' ? '#9e9889' : '#f7f3e8';
+      hudCtx.fillText(tag, tx + 7, ty + 14.5);
+    });
+
+    // 2. School Bus 3D Floating Tag
+    const progress = 1 - Math.max(0, Math.min(1, game.busLeftSec / Math.max(1, game.busTotalSec)));
+    const busX = -1.25 + progress * 2.55;
+    const bp = projectToScreen(busX, 0.55, 1.56, w, h);
+    hudCtx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
+    const bTxt = `🚌 SCHOOL BUS (${formatClock(game.busLeftSec)})`;
+    const bw = hudCtx.measureText(bTxt).width + 12;
+    hudCtx.fillStyle = 'rgba(25, 20, 8, 0.88)';
+    hudCtx.strokeStyle = game.busLeftSec < 45 ? '#ff6b5e' : '#d4af37';
+    hudCtx.lineWidth = 1.3;
+    hudCtx.beginPath();
+    hudCtx.roundRect(bp.sx - bw * 0.5, bp.sy - 10, bw, 19, 999);
+    hudCtx.fill();
+    hudCtx.stroke();
+    hudCtx.fillStyle = game.busLeftSec < 45 ? '#ff6b5e' : '#f2d57e';
+    hudCtx.fillText(bTxt, bp.sx - bw * 0.5 + 6, bp.sy + 3.5);
+
+    // 3. Dad's Cute Sims Speech Bubble
+    if (game.dad.bubble && (game.dad.bubbleUntil === 0 || performance.now() < game.dad.bubbleUntil || game.phase === 'playing')) {
+      const dp = projectToScreen(game.dad.x, 1.12, game.dad.z, w, h);
+      hudCtx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      const msg = game.dad.bubble;
+      const mw = hudCtx.measureText(msg).width + 18;
+      const mx = Math.max(10, Math.min(w - mw - 10, dp.sx - mw * 0.5));
+      const my = Math.max(46, dp.sy - 18);
+
+      hudCtx.fillStyle = '#faf6eb';
+      hudCtx.strokeStyle = '#d4af37';
+      hudCtx.lineWidth = 1.8;
+      hudCtx.beginPath();
+      hudCtx.roundRect(mx, my, mw, 24, 999);
+      hudCtx.fill();
+      hudCtx.stroke();
+
+      hudCtx.fillStyle = '#191408';
+      hudCtx.fillText(msg, mx + 9, my + 16);
+    }
+
+    // 4. Floating 3D Score Popups
+    for (let i = game.floats.length - 1; i >= 0; i--) {
+      const fl = game.floats[i];
+      fl.y += dt * 0.55;
+      fl.life -= dt * 0.72;
+      if (fl.life <= 0) {
+        game.floats.splice(i, 1);
+        continue;
+      }
+      const fp = projectToScreen(fl.x, fl.y, fl.z, w, h);
+      hudCtx.save();
+      hudCtx.globalAlpha = Math.min(1, fl.life * 1.4);
+      hudCtx.font = '900 13.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      hudCtx.fillStyle = '#0a0a0d';
+      hudCtx.fillText(fl.text, fp.sx - 30 + 1, fp.sy + 1);
+      hudCtx.fillStyle = fl.color;
+      hudCtx.fillText(fl.text, fp.sx - 30, fp.sy);
+      hudCtx.restore();
+    }
+  }
+
+  function mainLoop(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - game.lastTickMs) / 1000));
+    game.lastTickMs = now;
+
+    // Smooth camera damping (zero jumpiness when rotating or zooming)
+    cam.yaw += (cam.targetYaw - cam.yaw) * Math.min(1, dt * 14);
+    cam.pitch += (cam.targetPitch - cam.pitch) * Math.min(1, dt * 14);
+    cam.zoom += (cam.targetZoom - cam.zoom) * Math.min(1, dt * 14);
+
+    // Update Bus Countdown Timer during active play
+    if (game.phase === 'playing') {
+      game.busLeftSec = Math.max(0, game.busLeftSec - dt * game.busSpeedMult);
+      const pct = (game.busLeftSec / Math.max(1, game.busTotalSec)) * 100;
+      $('busClock').textContent = formatClock(game.busLeftSec);
+      $('busFill').style.width = `${pct}%`;
+      const urgent = game.busLeftSec <= 45;
+      $('busFill').classList.toggle('danger', urgent);
+      $('busClock').classList.toggle('urgent', urgent);
+
+      // Graceful UI timeout -> cancel backend workflow so server never hangs for 600s!
+      if (game.busLeftSec <= 0 && !game.timeoutCancelling && game.caseId) {
+        game.timeoutCancelling = true;
+        api(`/api/cases/${game.caseId}/cancel`, { method: 'POST' })
+          .catch(() => {})
+          .finally(() => {
+            triggerEnding(
+              'lost',
+              'The School Bus Pulled Away!',
+              'Time ran out! The active backend workflow was cancelled cleanly so no stale search stayed live.'
+            );
+          });
+      }
+    }
+
+    updateCooldownBars(now);
+    updateDadMovement(dt, cam.yaw);
+
+    const rect = $('viewportWrap').getBoundingClientRect();
+    build3DScene(now * 0.001);
+    renderWebGL(rect.width, rect.height);
+    render2DOverlay(rect.width, rect.height, dt);
+    stepConfetti();
+
+    requestAnimationFrame(mainLoop);
+  }
+
+  /* =========================================================================
+     12. BOOTSTRAP
+     ========================================================================= */
+  renderTrophies();
+  renderRoomStrip();
+  syncMoveButtons();
+  pollState();
+  setInterval(pollState, 1300);
+  requestAnimationFrame(mainLoop);
+})();
 </script>
 </body>
 </html>

@@ -200,10 +200,11 @@ async def reset() -> dict[str, Any]:
 
 @app.get("/api/state")
 async def state(caseId: str | None = None) -> dict[str, Any]:
+    session_badges = store.all_lit_primitives()
     case = store.get_case(caseId) if caseId else store.latest_case()
     if not case:
-        return {"case": None, "timeline": [], "badges": [], "batches": [],
-                "scores": [], "scoreboard": store.scoreboard(),
+        return {"case": None, "timeline": [], "badges": [], "sessionBadges": session_badges,
+                "batches": [], "scores": [], "scoreboard": store.scoreboard(),
                 "primitives": PRIMITIVES, "roomLabels": store.ROOM_LABELS}
     timeline = store.get_timeline(case["caseId"])
     lit = sorted({t["primitive"] for t in timeline})
@@ -211,6 +212,7 @@ async def state(caseId: str | None = None) -> dict[str, Any]:
         "case": case,
         "timeline": timeline,
         "badges": lit,
+        "sessionBadges": session_badges,
         "batches": store.get_batches(case["caseId"]),
         "scores": store.case_scores(case["caseId"]),
         "scoreboard": store.scoreboard(),
