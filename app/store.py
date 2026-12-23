@@ -87,10 +87,18 @@ def hiding_place(case_id: str) -> str:
 
 
 def create_case(data: dict[str, Any]) -> dict[str, Any]:
-    case_id = "case-" + uuid.uuid4().hex[:8]
+    target_room = data.get("targetRoom")
+    if target_room in ROOMS:
+        while True:
+            candidate = "case-" + uuid.uuid4().hex[:8]
+            if hiding_place(candidate) == target_room:
+                case_id = candidate
+                break
+    else:
+        case_id = "case-" + uuid.uuid4().hex[:8]
     case = {
         "caseId": case_id,
-        "familyId": "demo-family",
+        "familyId": data.get("familyId") or "demo-family",
         "kidId": data.get("kidId") or "maya",
         "kidName": data.get("kidName") or "Maya (fictional)",
         "description": (data.get("description") or "").strip(),

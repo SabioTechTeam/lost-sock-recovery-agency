@@ -46,6 +46,8 @@ class CaseIn(BaseModel):
     alreadyOnFoot: bool = False
     dryerSeconds: int = 8
     approvalTimeoutSeconds: int = 600
+    targetRoom: str | None = None
+    familyId: str | None = None
 
 
 class NoteIn(BaseModel):
